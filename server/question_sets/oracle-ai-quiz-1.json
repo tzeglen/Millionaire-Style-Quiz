@@ -10,8 +10,8 @@
         "Machający nogami skrzat świąteczny wbity głową w drzewo",
         "Renifer zjadający prezenty"
       ],
-      "correctIndex": 2
-    },
+      "correctIndex": 2,
+      "timeForAnswer": 20},
     {
       "prompt": "Rok temu podczas spotkania świątecznego Piotr opowiadał o:",
       "options": [
@@ -20,8 +20,8 @@
         "Jak przygotować świątecznego karpia",
         "Wynikach finansowych dostawców chmurowych"
       ],
-      "correctIndex": 1
-    },
+      "correctIndex": 1,
+      "timeForAnswer": 20},
     {
       "prompt": "Ile butelek plastikowych wody mineralnej zużywał Oracle Polska w ciągu jednego roku?",
       "options": [
@@ -30,8 +30,8 @@
         "około 20000",
         "około 30000"
       ],
-      "correctIndex": 3
-    },
+      "correctIndex": 3,
+      "timeForAnswer": 20},
     {
       "prompt": "Która inicjatywa Oracle jest najbardziej związana z rozwojem lokalnych kompetencji technologicznych?",
       "options": [
@@ -40,8 +40,8 @@
         "Marketplace z polskimi aplikacjami",
         "Program doradczy Oracle NextGOV dla rządu RP"
       ],
-      "correctIndex": 1
-    },
+      "correctIndex": 1,
+      "timeForAnswer": 20},
     {
       "prompt": "Największa na świecie fabryka / infrastruktura AI powstaje w:",
       "options": [
@@ -50,8 +50,8 @@
         "USA – Wisconsin – Microsoft",
         "USA – Texas – Abilene – projekt Stargate"
       ],
-      "correctIndex": 3
-    },
+      "correctIndex": 3,
+      "timeForAnswer": 20},
     {
       "prompt": "Który z modeli LLM jest dostępny jako usługa OCI?",
       "options": [
@@ -60,8 +60,8 @@
         "Cohere Comando R Plus",
         "Żaden z powyższych"
       ],
-      "correctIndex": 3
-    },
+      "correctIndex": 3,
+      "timeForAnswer": 20},
     {
       "prompt": "Czym zajmuje się firma ASML?",
       "options": [
@@ -70,8 +70,8 @@
         "Produkcja chipów na potrzeby AMD, Intel, NVIDIA",
         "Jest dostawcą data center dla OCI"
       ],
-      "correctIndex": 0
-    },
+      "correctIndex": 0,
+      "timeForAnswer": 20},
     {
       "prompt": "Jakub Pachocki, znana osoba w świecie AI. Czym się zajmuje?",
       "options": [
@@ -80,8 +80,8 @@
         "Jest Chief Data Scientist w OpenAI",
         "Jego osobowość jest wzorem dla modeli OpenAI, w tym wszystkich GPT"
       ],
-      "correctIndex": 2
-    },
+      "correctIndex": 2,
+      "timeForAnswer": 20},
     {
       "prompt": "Polska firma chciałaby użyć OCI do przetwarzania danych obrazowych. Jaki model powinieneś użyć?",
       "options": [
@@ -90,8 +90,8 @@
         "xAI Grok 4",
         "Anthropic Claude Sonnet 4.5"
       ],
-      "correctIndex": 2
-    },
+      "correctIndex": 2,
+      "timeForAnswer": 20},
     {
       "prompt": "Kto wymyślił architekturę transformera, która jest podstawą działania modeli LLM?",
       "options": [
@@ -100,8 +100,8 @@
         "Stanford University",
         "Google Brain"
       ],
-      "correctIndex": 3
-    },
+      "correctIndex": 3,
+      "timeForAnswer": 20},
     {
       "prompt": "Dlaczego temperatura modelu LLM jest ważnym parametrem?",
       "options": [
@@ -110,8 +110,8 @@
         "Blokuje konwersacje z użytkownikiem gdy treść jest nieodpowiednia",
         "Pokazuje administratorowi że model się nudzi"
       ],
-      "correctIndex": 0
-    },
+      "correctIndex": 0,
+      "timeForAnswer": 20},
     {
       "prompt": "Co było przełomowego w algorytmie AlphaGo firmy DeepMind?",
       "options": [
@@ -120,8 +120,8 @@
         "Był pierwszym algorytmem korzystającym z kart GPU do akceleracji",
         "Jako pierwszy program komputerowy wygrał w szachy z G. Kasparowem"
       ],
-      "correctIndex": 0
-    },
+      "correctIndex": 0,
+      "timeForAnswer": 20},
     {
       "prompt": "Dwie główne składowe wektora to:",
       "options": [
@@ -130,8 +130,8 @@
         "Smak i kolor",
         "Moduł i kierunek"
       ],
-      "correctIndex": 3
-    },
+      "correctIndex": 3,
+      "timeForAnswer": 20},
     {
       "prompt": "Jak najprościej skorzystać z modelu Bielik w OCI?",
       "options": [
@@ -140,8 +140,8 @@
         "OCI GPU Compute i Ollama",
         "Uruchomić Bielika z OCI Marketplace"
       ],
-      "correctIndex": 1
-    },
+      "correctIndex": 1,
+      "timeForAnswer": 20},
     {
       "prompt": "Co to jest propagacja wsteczna?",
       "options": [
@@ -150,8 +150,8 @@
         "Korekta błędów w sieci neuronowej",
         "Mechanizm atencji"
       ],
-      "correctIndex": 2
-    },
+      "correctIndex": 2,
+      "timeForAnswer": 20},
     {
       "prompt": "Dlaczego dwa identyczne zapytania mogą dać różne odpowiedzi?",
       "options": [
@@ -160,7 +160,8 @@
         "Dane są niespójne",
         "To błąd systemu"
       ],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "timeForAnswer": 20
     },
     {
       "prompt": "Co oznacza „embedding” w GenAI?",
@@ -170,8 +171,8 @@
         "Trening na GPU",
         "Zamianę tekstu na wektor liczb"
       ],
-      "correctIndex": 3
-    },
+      "correctIndex": 3,
+      "timeForAnswer": 20},
     {
       "prompt": "Pierwsza funkcjonująca sieć neuronowa rozpoznająca cyfry (MNIST) powstała w roku:",
       "options": [
@@ -180,8 +181,8 @@
         "2001",
         "2022"
       ],
-      "correctIndex": 1
-    },
+      "correctIndex": 1,
+      "timeForAnswer": 20},
     {
       "prompt": "Co jest głównym ograniczeniem czysto generatywnego modelu?",
       "options": [
@@ -190,7 +191,7 @@
         "Zbyt duża dokładność",
         "Trudna instalacja"
       ],
-      "correctIndex": 1
-    }
+      "correctIndex": 1,
+      "timeForAnswer": 20}
   ]
 }

@@ -10,8 +10,8 @@
         "Podobieństwo różniczkowe",
         "Podobieństwo częściowe"
       ],
-      "correctIndex": 1
-    },
+      "correctIndex": 1,
+      "timeForAnswer": 20},
     {
       "prompt": "Czym jest funkcja straty?",
       "options": [
@@ -20,8 +20,8 @@
         "Kwantyfikacją błędów sieci neuronowej",
         "Odpowiednikiem funkcji wyzysku"
       ],
-      "correctIndex": 2
-    },
+      "correctIndex": 2,
+      "timeForAnswer": 20},
     {
       "prompt": "Który wzór na wyliczenie iloczynu skalarnego dwóch wektorów x i y jest poprawny?",
       "options": [
@@ -30,8 +30,8 @@
         "(x1 - y1) / (x2 - y2) / (x3 - y3)",
         "(x1 / y1) + (x2 / y2) + (x3 / y3)"
       ],
-      "correctIndex": 1
-    },
+      "correctIndex": 1,
+      "timeForAnswer": 20},
     {
       "prompt": "Co jest główną rolą mechanizmu atencji (attention) w modelach językowych?",
       "options": [
@@ -40,8 +40,8 @@
         "Redukcja liczby parametrów modelu”",
         "Zapewnienie zgodności modelu z zasadami etyki AI"
       ],
-      "correctIndex": 1
-    },
+      "correctIndex": 1,
+      "timeForAnswer": 20},
     {
       "prompt": "Dlaczego w uczeniu maszynowym stosuje się walidację krzyżową (cross-validation)?",
       "options": [
@@ -50,8 +50,8 @@
         "Aby lepiej ocenić zdolność modelu do generalizacji na nowych danych",
         "Aby wyeliminować potrzebę testowania modelu"
       ],
-      "correctIndex": 2
-    },
+      "correctIndex": 2,
+      "timeForAnswer": 20},
     {
       "prompt": "Które stwierdzenie najlepiej opisuje fundamentalne ograniczenie algorytmu k-means?",
       "options": [
@@ -60,8 +60,8 @@
         "Zawsze znajduje globalne minimum funkcji celu",
         "Wymaga wcześniejszego określenia liczby klastrów oraz zakłada ich kulisty kształt"
       ],
-      "correctIndex": 3
-    },
+      "correctIndex": 3,
+      "timeForAnswer": 20},
     {
       "prompt": "Funkcja sigmoidalna jest przykładem:",
       "options": [
@@ -70,8 +70,8 @@
         "Odwrotnością funckji Z",
         "Agentem we Fusion Apps"
       ],
-      "correctIndex": 0
-    },
+      "correctIndex": 0,
+      "timeForAnswer": 20},
     {
       "prompt": "Jaki jest maksymalny wymiar wektora, który można zappisać w Bazie Oracle 26ai:",
       "options": [
@@ -80,8 +80,8 @@
         "65 535",
         "100 876"
       ],
-      "correctIndex": 2
-    }
+      "correctIndex": 2,
+      "timeForAnswer": 20}
 
 
 

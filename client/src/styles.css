@@ -40,6 +40,58 @@ body {
   box-shadow: inset 0 0 0 2000px rgba(4, 16, 31, 0.25);
 }
 
+.display-page.festive-display {
+  max-width: none;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 2000px rgba(4, 16, 31, 0.55);
+}
+
+.festive-display .card {
+  background: rgba(11, 16, 33, 0.88);
+}
+
+.display-settings {
+  grid-column: 1 / -1;
+}
+
+.background-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.background-choice {
+  padding: 0.35rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.background-choice[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.background-choice:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.background-choice img {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.background-choice span {
+  display: block;
+  padding: 0.6rem;
+}
+
 .hero {
   display: flex;
   flex-wrap: wrap;
@@ -108,6 +160,50 @@ body {
 .card.accent {
   border-color: rgba(94, 232, 197, 0.3);
   box-shadow: 0 15px 40px rgba(94, 232, 197, 0.2);
+}
+
+.answer-timer {
+  margin: 1rem 0;
+  color: var(--accent, #5ee8c5);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.answer-timer.urgent {
+  color: #ff6384;
+}
+
+.answer-timer-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.answer-timer-label strong {
+  flex-shrink: 0;
+  font-size: 1.4rem;
+}
+
+.answer-timer-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.answer-timer-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+  transition: width 100ms linear, background-color 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-timer-fill {
+    transition: none;
+  }
 }
 
 .card-header {
@@ -269,12 +365,17 @@ button {
 }
 
 .option.correct {
+  opacity: 1;
   border-color: rgba(94, 232, 197, 0.7);
   background: rgba(94, 232, 197, 0.1);
 }
 
 .option.mine {
   outline: 2px solid rgba(75, 178, 255, 0.7);
+}
+
+.options.revealed .option:not(.correct) {
+  opacity: 0.45;
 }
 
 .option-index {

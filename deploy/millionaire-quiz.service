@@ -1,0 +1,29 @@
+[Unit]
+Description=Millionaire Quiz production application
+Wants=network-online.target
+After=network-online.target redis.service
+Requires=redis.service
+
+[Service]
+Type=simple
+User=quiz
+Group=quiz
+WorkingDirectory=/opt/millionaire-quiz/current/server
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=4000
+Environment=STORE_BACKEND=redis
+Environment=REDIS_URL=redis://127.0.0.1:6379
+EnvironmentFile=/etc/millionaire-quiz/host.env
+ExecStart=/usr/bin/node index.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,88 @@
+{
+  "players": 200,
+  "streams": 202,
+  "rounds": [
+    {
+      "round": 1,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 47.5,
+        "p95_ms": 67.1,
+        "max_ms": 75.4
+      },
+      "all_answers_accepted_ms": 80.5,
+      "all_clients_received_counts_ms": 141.1,
+      "question_all_clients_ms": 35.8,
+      "reveal_all_clients_ms": 117.2
+    },
+    {
+      "round": 2,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 34.9,
+        "p95_ms": 57.5,
+        "max_ms": 57.8
+      },
+      "all_answers_accepted_ms": 60.8,
+      "all_clients_received_counts_ms": 121.5,
+      "question_all_clients_ms": 75,
+      "reveal_all_clients_ms": 103.2
+    },
+    {
+      "round": 3,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 38.6,
+        "p95_ms": 64.3,
+        "max_ms": 65.3
+      },
+      "all_answers_accepted_ms": 69.2,
+      "all_clients_received_counts_ms": 128.8,
+      "question_all_clients_ms": 64.8,
+      "reveal_all_clients_ms": 115.7
+    },
+    {
+      "round": 4,
+      "pattern": "200 answers spread over 5 seconds",
+      "answer": {
+        "count": 200,
+        "p50_ms": 11.2,
+        "p95_ms": 16.3,
+        "max_ms": 17.9
+      },
+      "all_answers_accepted_ms": 4987.5,
+      "all_clients_received_counts_ms": 5027.6,
+      "question_all_clients_ms": 62.9,
+      "reveal_all_clients_ms": 87.2
+    }
+  ],
+  "environment": {
+    "cpus": 4,
+    "backend": "isolated Redis with AOF",
+    "proxy": "isolated Nginx, 4 workers, 2048 connections per worker"
+  },
+  "started": "2026-12-09T16:31:02.503Z",
+  "host_authentication": true,
+  "join": {
+    "count": 200,
+    "p50_ms": 95.4,
+    "p95_ms": 125.9,
+    "max_ms": 126.4
+  },
+  "allPlayersOnline": true,
+  "incremental": true,
+  "hold_seconds": 1,
+  "application_peak_rss_mb": 252.7,
+  "traffic_mb": 46.2,
+  "events": 11664,
+  "disconnects": 0,
+  "http_errors": 0,
+  "persistence_after_restart": true,
+  "host_session_after_restart": true,
+  "host_session_after_game_reset": true,
+  "success": true,
+  "finished": "2026-12-09T16:31:11.146Z"
+}

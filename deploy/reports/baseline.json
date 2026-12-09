@@ -1,0 +1,82 @@
+{
+  "players": 200,
+  "streams": 202,
+  "rounds": [
+    {
+      "round": 1,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 963.7,
+        "p95_ms": 1912.7,
+        "max_ms": 2010.8
+      },
+      "all_answers_accepted_ms": 2014.6,
+      "all_clients_received_counts_ms": 2014.8,
+      "question_all_clients_ms": 29.6,
+      "reveal_all_clients_ms": 137.3
+    },
+    {
+      "round": 2,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 3505.7,
+        "p95_ms": 6689.9,
+        "max_ms": 7040.5
+      },
+      "all_answers_accepted_ms": 7044.4,
+      "all_clients_received_counts_ms": 7044.6,
+      "question_all_clients_ms": 75,
+      "reveal_all_clients_ms": 137.6
+    },
+    {
+      "round": 3,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 3407.8,
+        "p95_ms": 6542,
+        "max_ms": 6844.5
+      },
+      "all_answers_accepted_ms": 6847.7,
+      "all_clients_received_counts_ms": 6847.8,
+      "question_all_clients_ms": 57.5,
+      "reveal_all_clients_ms": 115
+    },
+    {
+      "round": 4,
+      "pattern": "200 answers spread over 5 seconds",
+      "answer": {
+        "count": 200,
+        "p50_ms": 1236.9,
+        "p95_ms": 2197.4,
+        "max_ms": 2289.1
+      },
+      "all_answers_accepted_ms": 7265.2,
+      "all_clients_received_counts_ms": 7265.3,
+      "question_all_clients_ms": 60.3,
+      "reveal_all_clients_ms": 109.8
+    }
+  ],
+  "environment": {
+    "cpus": 4,
+    "backend": "isolated Redis with AOF",
+    "proxy": "isolated Nginx, 4 workers, 2048 connections per worker"
+  },
+  "started": "2026-12-09T15:25:58.109Z",
+  "join": {
+    "count": 200,
+    "p50_ms": 95.2,
+    "p95_ms": 137.6,
+    "max_ms": 140.9
+  },
+  "allPlayersOnline": true,
+  "application_peak_rss_mb": 267.8,
+  "traffic_mb": 2070.1,
+  "events": 183518,
+  "disconnects": 0,
+  "http_errors": 0,
+  "success": true,
+  "finished": "2026-12-09T15:26:24.926Z"
+}

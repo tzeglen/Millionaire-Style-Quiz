@@ -1,0 +1,8 @@
+[Unit]
+Description=Renew HTTPS certificate for quiz.racingdemo.online
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/certbot/bin/certbot renew --quiet --deploy-hook "/usr/bin/systemctl reload nginx"

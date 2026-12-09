@@ -1,0 +1,85 @@
+{
+  "players": 200,
+  "streams": 202,
+  "rounds": [
+    {
+      "round": 1,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 47.9,
+        "p95_ms": 74.3,
+        "max_ms": 75
+      },
+      "all_answers_accepted_ms": 80.1,
+      "all_clients_received_counts_ms": 140.9,
+      "question_all_clients_ms": 34,
+      "reveal_all_clients_ms": 158.5
+    },
+    {
+      "round": 2,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 44.4,
+        "p95_ms": 65.4,
+        "max_ms": 65.5
+      },
+      "all_answers_accepted_ms": 70.4,
+      "all_clients_received_counts_ms": 130.6,
+      "question_all_clients_ms": 58.9,
+      "reveal_all_clients_ms": 126.8
+    },
+    {
+      "round": 3,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 36.3,
+        "p95_ms": 54.4,
+        "max_ms": 54.8
+      },
+      "all_answers_accepted_ms": 57.9,
+      "all_clients_received_counts_ms": 139.1,
+      "question_all_clients_ms": 59.9,
+      "reveal_all_clients_ms": 118.7
+    },
+    {
+      "round": 4,
+      "pattern": "200 answers spread over 5 seconds",
+      "answer": {
+        "count": 200,
+        "p50_ms": 11.2,
+        "p95_ms": 16.3,
+        "max_ms": 18
+      },
+      "all_answers_accepted_ms": 4987.4,
+      "all_clients_received_counts_ms": 5028.3,
+      "question_all_clients_ms": 41.5,
+      "reveal_all_clients_ms": 119.1
+    }
+  ],
+  "environment": {
+    "cpus": 4,
+    "backend": "isolated Redis with AOF",
+    "proxy": "isolated Nginx, 4 workers, 2048 connections per worker"
+  },
+  "started": "2026-12-09T15:35:32.564Z",
+  "join": {
+    "count": 200,
+    "p50_ms": 98.4,
+    "p95_ms": 137,
+    "max_ms": 138.6
+  },
+  "allPlayersOnline": true,
+  "incremental": true,
+  "hold_seconds": 1,
+  "application_peak_rss_mb": 247.6,
+  "traffic_mb": 46.2,
+  "events": 11629,
+  "disconnects": 0,
+  "http_errors": 0,
+  "persistence_after_restart": true,
+  "success": true,
+  "finished": "2026-12-09T15:35:41.208Z"
+}

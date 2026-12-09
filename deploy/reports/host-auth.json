@@ -1,0 +1,86 @@
+{
+  "players": 200,
+  "streams": 202,
+  "rounds": [
+    {
+      "round": 1,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 53.3,
+        "p95_ms": 78.1,
+        "max_ms": 78.7
+      },
+      "all_answers_accepted_ms": 84.1,
+      "all_clients_received_counts_ms": 144.4,
+      "question_all_clients_ms": 33.3,
+      "reveal_all_clients_ms": 171.2
+    },
+    {
+      "round": 2,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 35.7,
+        "p95_ms": 57.5,
+        "max_ms": 58.8
+      },
+      "all_answers_accepted_ms": 63.2,
+      "all_clients_received_counts_ms": 143.2,
+      "question_all_clients_ms": 61.9,
+      "reveal_all_clients_ms": 124.3
+    },
+    {
+      "round": 3,
+      "pattern": "200 simultaneous answers",
+      "answer": {
+        "count": 200,
+        "p50_ms": 38,
+        "p95_ms": 55.3,
+        "max_ms": 55.7
+      },
+      "all_answers_accepted_ms": 60.5,
+      "all_clients_received_counts_ms": 140.5,
+      "question_all_clients_ms": 66.1,
+      "reveal_all_clients_ms": 107.7
+    },
+    {
+      "round": 4,
+      "pattern": "200 answers spread over 5 seconds",
+      "answer": {
+        "count": 200,
+        "p50_ms": 11.2,
+        "p95_ms": 16.8,
+        "max_ms": 20.8
+      },
+      "all_answers_accepted_ms": 4987.1,
+      "all_clients_received_counts_ms": 5007.2,
+      "question_all_clients_ms": 62.3,
+      "reveal_all_clients_ms": 84.1
+    }
+  ],
+  "environment": {
+    "cpus": 4,
+    "backend": "isolated Redis with AOF",
+    "proxy": "isolated Nginx, 4 workers, 2048 connections per worker"
+  },
+  "started": "2026-12-09T16:11:37.656Z",
+  "host_authentication": true,
+  "join": {
+    "count": 200,
+    "p50_ms": 103,
+    "p95_ms": 137.7,
+    "max_ms": 139.4
+  },
+  "allPlayersOnline": true,
+  "incremental": true,
+  "hold_seconds": 1,
+  "application_peak_rss_mb": 249.7,
+  "traffic_mb": 46.2,
+  "events": 11664,
+  "disconnects": 0,
+  "http_errors": 0,
+  "persistence_after_restart": true,
+  "success": true,
+  "finished": "2026-12-09T16:11:46.347Z"
+}

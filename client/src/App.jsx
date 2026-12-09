@@ -1,11 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import displayBg from "./images/oracle-redbull.png";
+import christmasTree from "./images/christmas-tree.jpg";
+import christmasVillage from "./images/christmas-village.jpg";
 
 const API_BASE = import.meta.env.VITE_API_URL || "/api";
+const DISPLAY_BACKGROUNDS = [
+  { id: "christmas-tree", label: "Christmas tree", image: christmasTree },
+  { id: "christmas-village", label: "Christmas village", image: christmasVillage },
+  { id: "oracle-redbull", label: "Oracle Red Bull", image: displayBg },
+];
 
 const createBlankQuestion = () => ({
   prompt: "",
   options: ["", "", "", ""],
+  timeForAnswer: "",
+  correctIndex: 0,
 });
 
 const fetchJson = async (url, options) => {
@@ -15,6 +24,7 @@ const fetchJson = async (url, options) => {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status === 401) window.dispatchEvent(new Event("quiz-host-auth-required"));
     const error = new Error(data?.message || "Request failed");
     error.data = data;
     throw error;
@@ -31,12 +41,17 @@ function App() {
     localStorage.getItem("quiz_nickname") || ""
   );
   const [playerId, setPlayerId] = useState(
-    localStorage.getItem("quiz_player_id") || ""
+    localStorage.getItem("quiz_nickname")?.trim()
+      ? localStorage.getItem("quiz_player_id") || ""
+      : ""
   );
   const [state, setState] = useState(null);
+  const [publicQuizName, setPublicQuizName] = useState(null);
+  const [now, setNow] = useState(Date.now);
   const [questionForm, setQuestionForm] = useState(createBlankQuestion);
   const [revealIndex, setRevealIndex] = useState(0);
   const [status, setStatus] = useState("");
+  const [savingBackground, setSavingBackground] = useState(false);
   const [nicknameSuggestions, setNicknameSuggestions] = useState([]);
   const [connectionState, setConnectionState] = useState("connecting");
   const [sets, setSets] = useState([]);
@@ -46,14 +61,28 @@ function App() {
     [sets, selectedSetId]
   );
   const [confirmRestart, setConfirmRestart] = useState(false);
+  const [hostAuthenticated, setHostAuthenticated] = useState(false);
+  const [hostAuthChecked, setHostAuthChecked] = useState(false);
+  const [hostPassword, setHostPassword] = useState("");
+  const [hostLoginBusy, setHostLoginBusy] = useState(false);
 
   const hasJoined = Boolean(playerId);
+  const canObserveGame = isDisplay || (isHost ? hostAuthenticated : hasJoined);
   const currentQuestion = state?.question;
   const myAnswerIndex = state?.selfAnswer?.answerIndex;
   const alreadyAnswered = typeof myAnswerIndex === "number";
   const isRevealed = currentQuestion?.status === "revealed";
+  const serverNow = now + ((state?.serverNow ?? now) - (state?.receivedAt ?? now));
+  const millisecondsLeft = currentQuestion?.answerDeadline == null
+    ? null
+    : Math.max(0, currentQuestion.answerDeadline - serverNow);
+  const secondsLeft = millisecondsLeft === null ? null : Math.ceil(millisecondsLeft / 1000);
+  const timeRemainingPercent = millisecondsLeft === null ? 0 : Math.min(100,
+    Math.max(0, millisecondsLeft / (currentQuestion.answerDeadline - currentQuestion.createdAt) * 100)
+  );
+  const timeIsUp = secondsLeft === 0;
   const canAnswer =
-    !isHost && !isDisplay && currentQuestion?.status === "active" && !alreadyAnswered;
+    hasJoined && !isHost && !isDisplay && currentQuestion?.status === "active" && !alreadyAnswered && !timeIsUp;
   const answersTotal = useMemo(
     () => (state?.answerCounts || []).reduce((a, b) => a + b, 0),
     [state?.answerCounts]
@@ -64,7 +93,40 @@ function App() {
     [state?.leaderboard]
   );
   const activeSet = state?.activeSet;
-  const quizName = activeSet?.name || currentQuestion?.setName;
+  const quizName = activeSet?.name || currentQuestion?.setName ||
+    (!canObserveGame ? publicQuizName : null);
+
+  useEffect(() => {
+    if (isHost || isDisplay || hasJoined) return;
+    let disposed = false;
+    let requestController = null;
+    const loadQuizName = async () => {
+      if (disposed || requestController) return;
+      const controller = new AbortController();
+      requestController = controller;
+      const timeout = setTimeout(() => controller.abort(), 4000);
+      try {
+        const data = await fetchJson(`${API_BASE}/quiz-info`, {
+          signal: controller.signal, cache: "no-store",
+        });
+        if (!disposed && !controller.signal.aborted) setPublicQuizName(data.name || null);
+      } catch {
+        // Keep the last known name during a temporary network failure.
+      } finally {
+        clearTimeout(timeout);
+        requestController = null;
+      }
+    };
+    loadQuizName();
+    const refreshTimer = setInterval(loadQuizName, 5000);
+    window.addEventListener("focus", loadQuizName);
+    return () => {
+      disposed = true;
+      clearInterval(refreshTimer);
+      requestController?.abort();
+      window.removeEventListener("focus", loadQuizName);
+    };
+  }, [isHost, isDisplay, hasJoined]);
 
   useEffect(() => {
     document.title = quizName || "Millionaire Quiz";
@@ -75,7 +137,70 @@ function App() {
     : "No set selected";
 
   useEffect(() => {
+    if (!isHost) return;
     const controller = new AbortController();
+    const requireLogin = () => {
+      setHostAuthenticated(false);
+      setHostAuthChecked(true);
+      setSets([]);
+      setState(null);
+    };
+    window.addEventListener("quiz-host-auth-required", requireLogin);
+    fetchJson(`${API_BASE}/auth/session`, { signal: controller.signal })
+      .then((data) => {
+        if (!controller.signal.aborted) {
+          setHostAuthenticated(Boolean(data.authenticated));
+          setHostAuthChecked(true);
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setHostAuthChecked(true);
+      });
+    return () => {
+      controller.abort();
+      window.removeEventListener("quiz-host-auth-required", requireLogin);
+    };
+  }, [isHost]);
+
+  useEffect(() => {
+    if (currentQuestion?.status !== "active" || currentQuestion?.answerDeadline == null) return;
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 100);
+    return () => clearInterval(timer);
+  }, [currentQuestion?.id, currentQuestion?.status, currentQuestion?.answerDeadline]);
+
+  const questionTimer = currentQuestion?.status === "active" ? (
+    <div className={`answer-timer ${secondsLeft !== null && secondsLeft <= 5 ? "urgent" : ""}`}>
+      {secondsLeft === null ? <p>No time limit</p> : (
+        <>
+          <div className="answer-timer-label">
+            <span>{timeIsUp ? "Time is up — answers are closed" : "Time remaining"}</span>
+            <strong role="timer" aria-live="off">{secondsLeft} s</strong>
+          </div>
+          <div
+            className="answer-timer-track"
+            role="progressbar"
+            aria-label="Time remaining"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(timeRemainingPercent)}
+            aria-valuetext={`${secondsLeft} seconds remaining`}
+          >
+            <div className="answer-timer-fill" style={{ width: `${timeRemainingPercent}%` }} />
+          </div>
+        </>
+      )}
+    </div>
+  ) : null;
+
+  useEffect(() => {
+    if (!canObserveGame) {
+      setState(null);
+      setConnectionState("idle");
+      return;
+    }
+    const controller = new AbortController();
+    setConnectionState("connecting");
     const loadState = async () => {
       try {
         const data = await fetchJson(
@@ -84,35 +209,54 @@ function App() {
           }`,
           { signal: controller.signal }
         );
-        setState(data);
+        if (controller.signal.aborted) return;
+        setState({ ...data, receivedAt: Date.now() });
         setConnectionState("connected");
       } catch {
+        if (controller.signal.aborted) return;
         setConnectionState("disconnected");
       }
     };
     loadState();
     return () => controller.abort();
-  }, [playerId]);
+  }, [playerId, canObserveGame]);
 
   useEffect(() => {
+    if (!canObserveGame) return;
+    let active = true;
     const source = new EventSource(
-      `${API_BASE}/events${playerId ? `?playerId=${playerId}` : ""}`
+      `${API_BASE}/events?updates=1${playerId ? `&playerId=${encodeURIComponent(playerId)}` : ""}`
     );
-    source.onopen = () => setConnectionState("connected");
-    source.onerror = () => setConnectionState("disconnected");
+    source.onopen = () => active && setConnectionState("connected");
+    source.onerror = () => active && setConnectionState("disconnected");
     source.addEventListener("state", (event) => {
+      if (!active) return;
       try {
         const data = JSON.parse(event.data);
-        setState(data);
+        setState({ ...data, receivedAt: Date.now() });
       } catch {
         // ignore parsing errors
       }
     });
-    return () => source.close();
-  }, [playerId]);
+    source.addEventListener("progress", (event) => {
+      if (!active) return;
+      try {
+        const { questionId, ...progress } = JSON.parse(event.data);
+        setState((previous) => previous?.question?.id === questionId
+          ? { ...previous, ...progress, receivedAt: Date.now() }
+          : previous);
+      } catch {
+        // A reconnect delivers a fresh full state.
+      }
+    });
+    return () => {
+      active = false;
+      source.close();
+    };
+  }, [playerId, canObserveGame]);
 
   useEffect(() => {
-    if (!isHost) return;
+    if (!isHost || !hostAuthenticated) return;
     const loadSets = async () => {
       try {
         const data = await fetchJson(`${API_BASE}/sets`);
@@ -125,7 +269,7 @@ function App() {
       }
     };
     loadSets();
-  }, [isHost]);
+  }, [isHost, hostAuthenticated]);
 
   const joinGame = async (nicknameOverride) => {
     const nameToUse = (nicknameOverride ?? nickname).trim();
@@ -133,7 +277,8 @@ function App() {
     try {
       setStatus("Joining...");
       setNicknameSuggestions([]);
-      const storedId = localStorage.getItem("quiz_player_id") || playerId || "";
+      const storedId = localStorage.getItem("quiz_player_id") || playerId ||
+        localStorage.getItem("quiz_device_player_id") || "";
       const data = await fetchJson(`${API_BASE}/join`, {
         method: "POST",
         body: JSON.stringify({ nickname: nameToUse, playerId: storedId }),
@@ -141,6 +286,7 @@ function App() {
       setNickname(nameToUse);
       setPlayerId(data.playerId);
       localStorage.setItem("quiz_player_id", data.playerId);
+      localStorage.setItem("quiz_device_player_id", data.playerId);
       localStorage.setItem("quiz_nickname", data.nickname);
       setStatus("Ready to play!");
     } catch (error) {
@@ -155,12 +301,22 @@ function App() {
 
   const submitQuestion = async () => {
     try {
+      if (!questionForm.options[questionForm.correctIndex]?.trim()) {
+        throw new Error("Select a non-empty correct answer.");
+      }
+      const correctIndex = questionForm.options
+        .slice(0, questionForm.correctIndex).filter((option) => option.trim()).length;
       const trimmedOptions = questionForm.options
         .map((opt) => opt.trim())
         .filter(Boolean);
       await fetchJson(`${API_BASE}/question`, {
         method: "POST",
-        body: JSON.stringify({ prompt: questionForm.prompt.trim(), options: trimmedOptions }),
+        body: JSON.stringify({
+          prompt: questionForm.prompt.trim(),
+          options: trimmedOptions,
+          correctIndex,
+          timeForAnswer: questionForm.timeForAnswer === "" ? null : Number(questionForm.timeForAnswer),
+        }),
       });
       setQuestionForm(createBlankQuestion());
       setRevealIndex(0);
@@ -225,10 +381,15 @@ function App() {
 
   const submitAnswer = async (answerIndex) => {
     try {
-      await fetchJson(`${API_BASE}/answer`, {
+      const questionId = currentQuestion.id;
+      const result = await fetchJson(`${API_BASE}/answer`, {
         method: "POST",
         body: JSON.stringify({ playerId, answerIndex, nickname }),
       });
+      setState((previous) => previous?.question?.id === questionId &&
+        previous.question.status === "active" && result.questionId === questionId
+        ? { ...previous, selfAnswer: result.selfAnswer }
+        : previous);
       setStatus("Locked in");
     } catch (error) {
       setStatus(error.message);
@@ -245,9 +406,14 @@ function App() {
     } catch (error) {
       setStatus(error.message);
     } finally {
+      // Remember ownership of the nickname without keeping the player joined.
+      if (playerId) localStorage.setItem("quiz_device_player_id", playerId);
+      localStorage.removeItem("quiz_player_id");
+      localStorage.removeItem("quiz_nickname");
       setPlayerId("");
       setNickname("");
       setNicknameSuggestions([]);
+      setState(null);
     }
   };
 
@@ -261,11 +427,80 @@ function App() {
     window.open("/display", "quiz-display", "noopener");
   };
 
+  const selectedBackground = DISPLAY_BACKGROUNDS.find(
+    (background) => background.id === state?.displayBackground
+  ) || DISPLAY_BACKGROUNDS[0];
+
+  const changeDisplayBackground = async (background) => {
+    setSavingBackground(true);
+    try {
+      await fetchJson(`${API_BASE}/display/background`, {
+        method: "POST",
+        body: JSON.stringify({ background }),
+      });
+      setStatus("Audience display background updated");
+    } catch (error) {
+      setStatus(error.message);
+    } finally {
+      setSavingBackground(false);
+    }
+  };
+
+  const loginHost = async (event) => {
+    event.preventDefault();
+    setHostLoginBusy(true);
+    setStatus("");
+    try {
+      await fetchJson(`${API_BASE}/auth/login`, {
+        method: "POST",
+        body: JSON.stringify({ password: hostPassword }),
+      });
+      setHostPassword("");
+      setHostAuthenticated(true);
+    } catch (error) {
+      setStatus(error.message);
+    } finally { setHostLoginBusy(false); }
+  };
+
+  const logoutHost = async () => {
+    try {
+      await fetchJson(`${API_BASE}/auth/logout`, { method: "POST" });
+      setHostAuthenticated(false);
+      setSets([]);
+      setState(null);
+      setStatus("");
+    } catch (error) { setStatus(error.message); }
+  };
+
+  if (isHost && !hostAuthenticated) {
+    return (
+      <div className="page">
+        <header className="hero"><h1>Panel prowadzącego</h1></header>
+        <section className="card">
+          <h2>Zaloguj się, aby sterować grą</h2>
+          {!hostAuthChecked ? <p className="muted">Sprawdzanie sesji…</p> : (
+            <form className="stack" onSubmit={loginHost}>
+              <label className="field">
+                <span>Hasło prowadzącego</span>
+                <input type="password" autoComplete="current-password" required
+                  value={hostPassword} onChange={(event) => setHostPassword(event.target.value)} />
+              </label>
+              <button className="primary" disabled={hostLoginBusy || !hostPassword}>
+                {hostLoginBusy ? "Logowanie…" : "Zaloguj"}
+              </button>
+              {status && <p className="status" role="alert">{status}</p>}
+            </form>
+          )}
+        </section>
+      </div>
+    );
+  }
+
   if (isDisplay) {
-    const displayBackground = `url(${displayBg})`;
+    const displayBackground = `url(${selectedBackground.image})`;
     return (
       <div
-        className="page display-page"
+        className={`page display-page ${selectedBackground.id !== "oracle-redbull" ? "festive-display" : ""}`}
         style={{ backgroundImage: displayBackground }}
       >
         <header className="hero">
@@ -297,7 +532,8 @@ function App() {
             {currentQuestion?.prompt ? (
               <>
                 <p className="question-text">{currentQuestion.prompt}</p>
-                <div className="options">
+                {questionTimer}
+                <div className={`options ${isRevealed ? "revealed" : ""}`}>
                   {currentQuestion.options.map((option, index) => {
                     const isCorrect =
                       isRevealed && currentQuestion.correctIndex === index;
@@ -356,6 +592,58 @@ function App() {
     );
   }
 
+  const questionCard = (
+    <div className="card accent">
+      <div className="card-header">
+        <h2>Current question</h2>
+        <span className="badge">
+          {currentQuestion?.status === "active"
+            ? "Live"
+            : currentQuestion?.status === "revealed"
+              ? "Revealed"
+              : "Idle"}
+        </span>
+      </div>
+      {currentQuestion?.prompt ? (
+        <>
+          <p className="question-text">{currentQuestion.prompt}</p>
+          {questionTimer}
+          <div className={`options ${isRevealed ? "revealed" : ""}`}>
+            {currentQuestion.options.map((option, index) => {
+              const isMine = myAnswerIndex === index;
+              const isCorrect =
+                isRevealed && currentQuestion.correctIndex === index;
+              return (
+                <button
+                  key={option + index}
+                  className={`option ${
+                    isCorrect ? "correct" : ""
+                  } ${isMine ? "mine" : ""}`}
+                  onClick={() => canAnswer && submitAnswer(index)}
+                  disabled={!canAnswer}
+                >
+                  <span className="option-index">{String.fromCharCode(65 + index)}</span>
+                  <span>{option}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="meta">
+            <span>Answers: {state?.answerCounts?.reduce((a, b) => a + b, 0) || 0}</span>
+            {currentQuestion.setName && (
+              <span className="pill quiet">
+                {currentQuestion.setName} — Q{(currentQuestion.setQuestionIndex || 0) + 1}
+              </span>
+            )}
+            {alreadyAnswered && <span className="pill quiet">{answeredLabel()}</span>}
+          </div>
+        </>
+      ) : (
+        <p className="muted">Waiting for the host to send the next question.</p>
+      )}
+    </div>
+  );
+
   return (
     <div className="page">
       <header className="hero">
@@ -368,21 +656,48 @@ function App() {
           <div className="tags">
             <span className="pill">{isHost ? "Host view" : "Player view"}</span>
             <span className="pill quiet">
-              {connectionState === "connected" ? "Connected" : "Offline"}
+              {!canObserveGame ? "Not joined" : connectionState === "connected" ? "Connected" : "Offline"}
             </span>
-            <span className="pill quiet">{state?.playersOnline || 0} online</span>
+            {canObserveGame && <span className="pill quiet">{state?.playersOnline || 0} online</span>}
           </div>
           {isHost && (
             <div className="actions" style={{ marginTop: "0.5rem" }}>
               <button className="secondary" onClick={openDisplay}>
                 Open display screen
               </button>
+              <button className="secondary" onClick={logoutHost}>Wyloguj prowadzącego</button>
             </div>
           )}
         </div>
       </header>
 
       <section className="grid">
+        {!isHost && hasJoined && questionCard}
+
+        {isHost && (
+          <div className="card display-settings">
+            <div className="card-header">
+              <h2>Audience display background</h2>
+            </div>
+            <p className="muted small">Choose an image. The audience screen updates immediately.</p>
+            <div className="background-options" role="group" aria-label="Audience display background">
+              {DISPLAY_BACKGROUNDS.map((background) => (
+                <button
+                  key={background.id}
+                  type="button"
+                  className="background-choice"
+                  aria-pressed={selectedBackground.id === background.id}
+                  disabled={!state || savingBackground}
+                  onClick={() => changeDisplayBackground(background.id)}
+                >
+                  <img src={background.image} alt="" />
+                  <span>{background.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="card">
           <div className="card-header">
             <h2>
@@ -486,54 +801,7 @@ function App() {
           </div>
         )}
 
-        <div className="card accent">
-          <div className="card-header">
-            <h2>Current question</h2>
-            <span className="badge">
-              {currentQuestion?.status === "active"
-                ? "Live"
-                : currentQuestion?.status === "revealed"
-                  ? "Revealed"
-                  : "Idle"}
-            </span>
-          </div>
-          {currentQuestion?.prompt ? (
-            <>
-              <p className="question-text">{currentQuestion.prompt}</p>
-              <div className="options">
-                {currentQuestion.options.map((option, index) => {
-                  const isMine = myAnswerIndex === index;
-                  const isCorrect =
-                    isRevealed && currentQuestion.correctIndex === index;
-                  return (
-                    <button
-                      key={option + index}
-                      className={`option ${
-                        isCorrect ? "correct" : ""
-                      } ${isMine ? "mine" : ""}`}
-                      onClick={() => canAnswer && submitAnswer(index)}
-                      disabled={!canAnswer}
-                    >
-                      <span className="option-index">{String.fromCharCode(65 + index)}</span>
-                      <span>{option}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="meta">
-                <span>Answers: {state?.answerCounts?.reduce((a, b) => a + b, 0) || 0}</span>
-                {currentQuestion.setName && (
-                  <span className="pill quiet">
-                    {currentQuestion.setName} — Q{(currentQuestion.setQuestionIndex || 0) + 1}
-                  </span>
-                )}
-                {alreadyAnswered && <span className="pill quiet">{answeredLabel()}</span>}
-              </div>
-            </>
-          ) : (
-            <p className="muted">Waiting for the host to send the next question.</p>
-          )}
-        </div>
+        {isHost && questionCard}
 
         {isHost && (
           <div className="card">
@@ -594,6 +862,30 @@ function App() {
                   />
                 </label>
               ))}
+              <label className="field">
+                <span>Time for answer (seconds)</span>
+                <input
+                  type="number"
+                  min="1"
+                  step="1"
+                  value={questionForm.timeForAnswer}
+                  onChange={(e) => setQuestionForm((prev) => ({ ...prev, timeForAnswer: e.target.value }))}
+                  placeholder="No time limit"
+                />
+              </label>
+              <label className="field">
+                <span>Correct answer (revealed automatically when time is up)</span>
+                <select
+                  value={questionForm.correctIndex}
+                  onChange={(e) => setQuestionForm((prev) => ({ ...prev, correctIndex: Number(e.target.value) }))}
+                >
+                  {questionForm.options.map((option, index) => (
+                    <option key={index} value={index}>
+                      {String.fromCharCode(65 + index)} — {option || "Empty option"}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <button
                 className="secondary"
                 onClick={() => setQuestionForm(createBlankQuestion())}
@@ -686,7 +978,7 @@ function App() {
           </div>
         )}
 
-        {isRevealed && state?.answers?.length ? (
+        {canObserveGame && isRevealed && state?.answers?.length ? (
           <div className="card accent">
             <div className="card-header">
               <h2>Answer breakdown</h2>
