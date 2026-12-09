@@ -64,6 +64,12 @@ function App() {
     [state?.leaderboard]
   );
   const activeSet = state?.activeSet;
+  const quizName = activeSet?.name || currentQuestion?.setName;
+
+  useEffect(() => {
+    document.title = quizName || "Millionaire Quiz";
+  }, [quizName]);
+
   const activeSetLabel = activeSet
     ? `Set: ${activeSet.name} (${activeSet.index + 1 || 0}/${activeSet.total})`
     : "No set selected";
@@ -265,7 +271,7 @@ function App() {
         <header className="hero">
           <div>
             <p className="eyebrow">Live Trivia Lobby</p>
-            <h1>Audience Display</h1>
+            <h1>{quizName || "Audience Display"}</h1>
             <p className="subhead">Current question and leaderboard only.</p>
             <div className="tags">
               <span className="pill">Display view</span>
@@ -355,7 +361,7 @@ function App() {
       <header className="hero">
         <div>
           <p className="eyebrow">Live Trivia Lobby</p>
-          <h1>Millionaire-Style Quiz</h1>
+          <h1>{quizName || "Millionaire-Style Quiz"}</h1>
           <p className="subhead">
             Host questions, join with a nickname, answer fast, and climb the leaderboard.
           </p>
