@@ -1,0 +1,171 @@
+{
+  "id": "oracle-christmas-2026",
+  "name": "Oracle Poland Christmas 2026",
+  "questions": [
+    {
+      "prompt": "Chatbot pisze: „Sprawdziłem to dokładnie”. Co możesz z tego bezpiecznie wywnioskować?",
+      "options": [
+        "Że porównał co najmniej trzy niezależne źródła",
+        "Że sama deklaracja nie dowodzi, czy i jak coś zweryfikował",
+        "Że odpowiedź zatwierdził człowiek",
+        "Że chatbot skorzystał z internetu"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "AI błędnie odpowiada na pytanie. Piszesz: „Jesteś pewna?”, a ona przeprasza i zmienia odpowiedź. Co to oznacza?",
+      "options": [
+        "Druga odpowiedź nadal wymaga sprawdzenia — zmiana zdania nie jest weryfikacją",
+        "Uruchomił się dodatkowy tryb sprawdzania faktów",
+        "Druga odpowiedź jest pewniejsza, bo uwzględnia Twoją krytykę",
+        "Pierwsza odpowiedź była testem Twojej czujności"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Firma chce, żeby asystent AI odpowiadał na podstawie jej aktualnego regulaminu urlopowego. Czy musi trenować własny model od zera?",
+      "options": [
+        "Tak — inaczej model nie może korzystać z firmowych informacji",
+        "Nie — można dostarczać mu odpowiednie fragmenty regulaminu podczas odpowiadania",
+        "Nie — wystarczy podać nazwę firmy, a AI znajdzie także wewnętrzne dokumenty",
+        "Tak — każdy nowy regulamin wymaga stworzenia nowego modelu"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Jaki polski system państwowy jest uruchomiony w Oracle Cloud Infrastructure?",
+      "options": [
+        "mojeIKP / Internetowe Konto Pacjenta (IKP) – dostęp do e-recept, e-skierowań oraz informacji zdrowotnych,",
+        "SL2021 - aplikacja służąca beneficjentom do rozliczania projektów unijnych oraz komunikacji z instytucjami",
+        "Warszawa 19115 – miejski system i aplikacja do zgłaszania np. problemów w przestrzeni miejskiej",
+        "Geoportal.gov.pl – krajowy system informacji przestrzennej"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Oracle AI Data Platform to:",
+      "options": [
+        "Platforma do trenowania własnych modeli językowych, które zastępują firmowe bazy danych",
+        "Platforma łącząca firmowe dane, analitykę i narzędzia AI do budowania aplikacji i asystentów",
+        "Platforma do zarządzania gotowymi asystentami AI, korzystającymi wyłącznie z danych w aplikacjach Oracle",
+        "Platforma do przenoszenia firmowych danych do jednego modelu AI, który przechowuje je zamiast hurtowni danych"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Czym różni się model LLM od agenta AI?",
+      "options": [
+        "LLM generuje odpowiedzi na podstawie treningu, a agent AI uczy się na bieżąco, trwale zmieniając swój model po każdym zadaniu",
+        "LLM tworzy treści, a agent AI to model wyposażony w dostęp do internetu i pamięć poprzednich rozmów",
+        "LLM przetwarza i generuje treści, a agent AI może wykorzystywać go do wyboru kolejnych działań i korzystania z narzędzi w realizacji celu",
+        "LLM realizuje polecenia użytkownika, a agent AI działa według ustalonego scenariusza, w którym każde kolejne działanie zapisano z góry"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Która para globalnych firm AI ma Polaków wśród współzałożycieli?",
+      "options": [
+        "OpenAI i Anthropic",
+        "DeepMind i Loveable",
+        "OpenAI i ElevenLabs",
+        "ElevenLabs i DeepMind"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Ile licencji Oracle Database Enterprise Edition potrzeba, aby przechowywać 2 TB zwykłych plików na dysku?",
+      "options": [
+        "Jednej — na cały zbiór danych",
+        "Dwóch — po jednej na każdy terabajt",
+        "Żadnej — samo przechowywanie plików nie wymaga Oracle Database",
+        "To zależy od liczby osób otwierających pliki"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Dlaczego Oracle Database nazywamy konwergentną bazą danych?",
+      "options": [
+        "Ponieważ łączy niezależne bazy różnych producentów pod jednym panelem zarządzania",
+        "Ponieważ przekształca wszystkie rodzaje danych w tabele, aby obsługiwać je w jednakowy sposób",
+        "Ponieważ obsługuje różne modele danych i zadania — np. dokumenty JSON, grafy, transakcje i analitykę — w jednym silniku",
+        "Ponieważ automatycznie przenosi dane między wyspecjalizowanymi bazami zależnie od rodzaju zapytania"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Która aplikacja Oracle służy do zarządzania dokumentacją, komunikacją i obiegiem uzgodnień w projektach inżynieryjnych?",
+      "options": [
+        "Oracle Aconex",
+        "Oracle Fusion Cloud ERP",
+        "Oracle Primavera",
+        "Oracle Fusion Cloud PLM"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Do czego przede wszystkim służy Oracle Field Service?",
+      "options": [
+        "Do planowania przeglądów maszyn i zarządzania częściami zamiennymi w zakładzie",
+        "Do obsługi zgłoszeń klientów i zarządzania firmowym centrum kontaktowym",
+        "Do planowania wizyt, przydzielania zadań i wspierania pracy techników w terenie",
+        "Do zarządzania ekipami budowlanymi i harmonogramem realizacji inwestycji"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Jak rozwija się skrót ZDLRA w portfolio Oracle?",
+      "options": [
+        "Zero Downtime Live Replication Appliance",
+        "Zero Data Loss Replication Architecture",
+        "Zero Downtime Local Recovery Architecture",
+        "Zero Data Loss Recovery Appliance"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 25
+    },
+    {
+      "prompt": "Z kim Clay Magouyrk, CEO Oracle, rozmawiał na scenie podczas swojego keynote na Oracle AI World 2026?",
+      "options": [
+        "Jensen Huang z NVIDIA",
+        "Mike Staniszewski z Elevenlabs",
+        "Larry Ellison z Oracle",
+        "Sam Altman z OpenAI"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 25
+    },
+    {
+      "prompt": "Kto według wielkopolskiej tradycji przynosi prezenty w Wigilię? 🎁",
+      "options": [
+        "Aniołek",
+        "Dzieciątko",
+        "Gwiazdor",
+        "Gwiazdka"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Które z poniższych rozwiązań ogłoszono jako nowość podczas Oracle AI World 2026?",
+      "options": [
+        "Oracle AI Data Platform",
+        "Oracle AI Security Mesh",
+        "Oracle AI Applications Copilot",
+        "Oracle Multicloud Applications"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 25
+    }
+  ]
+}
