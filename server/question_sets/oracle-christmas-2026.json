@@ -3,15 +3,37 @@
   "name": "Oracle Poland Christmas 2026",
   "questions": [
     {
-      "prompt": "Chatbot pisze: „Sprawdziłem to dokładnie”. Co możesz z tego bezpiecznie wywnioskować?",
+      "prompt": "Z kim Clay Magouyrk, CEO Oracle, rozmawiał na scenie podczas swojego keynote na Oracle AI World 2026?",
       "options": [
-        "Że porównał co najmniej trzy niezależne źródła",
-        "Że sama deklaracja nie dowodzi, czy i jak coś zweryfikował",
-        "Że odpowiedź zatwierdził człowiek",
-        "Że chatbot skorzystał z internetu"
+        "Jensen Huang z NVIDIA",
+        "Mike Staniszewski z Elevenlabs",
+        "Larry Ellison z Oracle",
+        "Sam Altman z OpenAI"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 25
+    },
+    {
+      "prompt": "Dlaczego Oracle Database nazywamy konwergentną bazą danych?",
+      "options": [
+        "Ponieważ łączy niezależne bazy różnych producentów pod jednym panelem zarządzania",
+        "Ponieważ przekształca wszystkie rodzaje danych w tabele, aby obsługiwać je w jednakowy sposób",
+        "Ponieważ obsługuje różne modele danych i zadania — np. dokumenty JSON, grafy, transakcje i analitykę — w jednym silniku",
+        "Ponieważ automatycznie przenosi dane między wyspecjalizowanymi bazami zależnie od rodzaju zapytania"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Które z poniższych rozwiązań ogłoszono jako nowość podczas Oracle AI World 2026?",
+      "options": [
+        "Oracle AI Data Platform",
+        "Oracle AI Security Mesh",
+        "Oracle AI Applications Copilot",
+        "Oracle Multicloud Applications"
       ],
       "correctIndex": 1,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "AI błędnie odpowiada na pytanie. Piszesz: „Jesteś pewna?”, a ona przeprasza i zmienia odpowiedź. Co to oznacza?",
@@ -42,17 +64,6 @@
         "SL2021 - aplikacja służąca beneficjentom do rozliczania projektów unijnych oraz komunikacji z instytucjami",
         "Warszawa 19115 – miejski system i aplikacja do zgłaszania np. problemów w przestrzeni miejskiej",
         "Geoportal.gov.pl – krajowy system informacji przestrzennej"
-      ],
-      "correctIndex": 1,
-      "timeForAnswer": 30
-    },
-    {
-      "prompt": "Oracle AI Data Platform to:",
-      "options": [
-        "Platforma do trenowania własnych modeli językowych, które zastępują firmowe bazy danych",
-        "Platforma łącząca firmowe dane, analitykę i narzędzia AI do budowania aplikacji i asystentów",
-        "Platforma do zarządzania gotowymi asystentami AI, korzystającymi wyłącznie z danych w aplikacjach Oracle",
-        "Platforma do przenoszenia firmowych danych do jednego modelu AI, który przechowuje je zamiast hurtowni danych"
       ],
       "correctIndex": 1,
       "timeForAnswer": 30
@@ -91,17 +102,6 @@
       "timeForAnswer": 30
     },
     {
-      "prompt": "Dlaczego Oracle Database nazywamy konwergentną bazą danych?",
-      "options": [
-        "Ponieważ łączy niezależne bazy różnych producentów pod jednym panelem zarządzania",
-        "Ponieważ przekształca wszystkie rodzaje danych w tabele, aby obsługiwać je w jednakowy sposób",
-        "Ponieważ obsługuje różne modele danych i zadania — np. dokumenty JSON, grafy, transakcje i analitykę — w jednym silniku",
-        "Ponieważ automatycznie przenosi dane między wyspecjalizowanymi bazami zależnie od rodzaju zapytania"
-      ],
-      "correctIndex": 2,
-      "timeForAnswer": 30
-    },
-    {
       "prompt": "Która aplikacja Oracle służy do zarządzania dokumentacją, komunikacją i obiegiem uzgodnień w projektach inżynieryjnych?",
       "options": [
         "Oracle Aconex",
@@ -110,17 +110,6 @@
         "Oracle Fusion Cloud PLM"
       ],
       "correctIndex": 0,
-      "timeForAnswer": 30
-    },
-    {
-      "prompt": "Do czego przede wszystkim służy Oracle Field Service?",
-      "options": [
-        "Do planowania przeglądów maszyn i zarządzania częściami zamiennymi w zakładzie",
-        "Do obsługi zgłoszeń klientów i zarządzania firmowym centrum kontaktowym",
-        "Do planowania wizyt, przydzielania zadań i wspierania pracy techników w terenie",
-        "Do zarządzania ekipami budowlanymi i harmonogramem realizacji inwestycji"
-      ],
-      "correctIndex": 2,
       "timeForAnswer": 30
     },
     {
@@ -135,17 +124,6 @@
       "timeForAnswer": 25
     },
     {
-      "prompt": "Z kim Clay Magouyrk, CEO Oracle, rozmawiał na scenie podczas swojego keynote na Oracle AI World 2026?",
-      "options": [
-        "Jensen Huang z NVIDIA",
-        "Mike Staniszewski z Elevenlabs",
-        "Larry Ellison z Oracle",
-        "Sam Altman z OpenAI"
-      ],
-      "correctIndex": 3,
-      "timeForAnswer": 25
-    },
-    {
       "prompt": "Kto według wielkopolskiej tradycji przynosi prezenty w Wigilię? 🎁",
       "options": [
         "Aniołek",
@@ -155,17 +133,6 @@
       ],
       "correctIndex": 2,
       "timeForAnswer": 20
-    },
-    {
-      "prompt": "Które z poniższych rozwiązań ogłoszono jako nowość podczas Oracle AI World 2026?",
-      "options": [
-        "Oracle AI Data Platform",
-        "Oracle AI Security Mesh",
-        "Oracle AI Applications Copilot",
-        "Oracle Multicloud Applications"
-      ],
-      "correctIndex": 1,
-      "timeForAnswer": 25
     }
   ]
 }

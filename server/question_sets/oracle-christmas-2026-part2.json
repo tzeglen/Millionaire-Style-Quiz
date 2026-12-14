@@ -1,0 +1,41 @@
+{
+  "id": "oracle-christmas-2026",
+  "name": "Oracle Poland Christmas 2026 - Dogrywka",
+  "questions": [
+    {
+      "prompt": "Do czego przede wszystkim służy Oracle Field Service?",
+      "options": [
+        "Do planowania przeglądów maszyn i zarządzania częściami zamiennymi w zakładzie",
+        "Do obsługi zgłoszeń klientów i zarządzania firmowym centrum kontaktowym",
+        "Do planowania wizyt, przydzielania zadań i wspierania pracy techników w terenie",
+        "Do zarządzania ekipami budowlanymi i harmonogramem realizacji inwestycji"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Oracle AI Data Platform to:",
+      "options": [
+        "Platforma do trenowania własnych modeli językowych, które zastępują firmowe bazy danych",
+        "Platforma łącząca firmowe dane, analitykę i narzędzia AI do budowania aplikacji i asystentów",
+        "Platforma do zarządzania gotowymi asystentami AI, korzystającymi wyłącznie z danych w aplikacjach Oracle",
+        "Platforma do przenoszenia firmowych danych do jednego modelu AI, który przechowuje je zamiast hurtowni danych"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Chatbot pisze: „Sprawdziłem to dokładnie”. Co możesz z tego bezpiecznie wywnioskować?",
+      "options": [
+        "Że porównał co najmniej trzy niezależne źródła",
+        "Że sama deklaracja nie dowodzi, czy i jak coś zweryfikował",
+        "Że odpowiedź zatwierdził człowiek",
+        "Że chatbot skorzystał z internetu"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    }
+
+
+  ]
+}
