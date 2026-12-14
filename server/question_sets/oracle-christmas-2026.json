@@ -14,6 +14,17 @@
       "timeForAnswer": 25
     },
     {
+    "prompt": "Gdzie znajduje się najbliższy defibrylator AED, gdy jesteśmy w biurze Oracle w The Warsaw HUB?",
+    "options": [
+      "Przy apteczce w kuchni głównej biura Oracle",
+      "W recepcji na parterze budynku",
+      "Przy windach na piętrze biura Oracle",
+      "Przy wejściu do klatki ewakuacyjnej na piętrze Oracle"
+    ],
+    "correctIndex": 1,
+    "timeForAnswer": 30
+  },
+    {
       "prompt": "Dlaczego Oracle Database nazywamy konwergentną bazą danych?",
       "options": [
         "Ponieważ łączy niezależne bazy różnych producentów pod jednym panelem zarządzania",
@@ -35,6 +46,17 @@
       "correctIndex": 1,
       "timeForAnswer": 25
     },
+    {
+    "prompt": "Która sekcja sportowa NIE działa w Oracle Polska?",
+    "options": [
+      "Wspinaczka",
+      "Badminton",
+      "Koszykówka",
+      "Pływanie"
+    ],
+    "correctIndex": 2,
+    "timeForAnswer": 30
+  },
     {
       "prompt": "AI błędnie odpowiada na pytanie. Piszesz: „Jesteś pewna?”, a ona przeprasza i zmienia odpowiedź. Co to oznacza?",
       "options": [
@@ -66,17 +88,6 @@
         "Geoportal.gov.pl – krajowy system informacji przestrzennej"
       ],
       "correctIndex": 1,
-      "timeForAnswer": 30
-    },
-    {
-      "prompt": "Czym różni się model LLM od agenta AI?",
-      "options": [
-        "LLM generuje odpowiedzi na podstawie treningu, a agent AI uczy się na bieżąco, trwale zmieniając swój model po każdym zadaniu",
-        "LLM tworzy treści, a agent AI to model wyposażony w dostęp do internetu i pamięć poprzednich rozmów",
-        "LLM przetwarza i generuje treści, a agent AI może wykorzystywać go do wyboru kolejnych działań i korzystania z narzędzi w realizacji celu",
-        "LLM realizuje polecenia użytkownika, a agent AI działa według ustalonego scenariusza, w którym każde kolejne działanie zapisano z góry"
-      ],
-      "correctIndex": 2,
       "timeForAnswer": 30
     },
     {

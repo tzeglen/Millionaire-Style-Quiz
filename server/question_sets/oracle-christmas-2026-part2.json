@@ -34,7 +34,41 @@
       ],
       "correctIndex": 1,
       "timeForAnswer": 30
+    },
+    {
+    "prompt": "Czym różnią się Public Offer i Private Offer w Oracle Database@Azure?",
+    "options": [
+        "Fakturą od Microsoft lub Oracle",
+        "Standardowymi lub negocjowanymi warunkami",
+        "Chmurą publiczną lub prywatną",
+        "Licencją w cenie lub własną"
+    ],
+    "correctIndex": 1,
+    "timeForAnswer": 30
+    }, 
+    {
+    "prompt": "W jaki sposób Oracle Acceleron SmartNIC zwiększa wydajność OCI?",
+    "options": [
+        "Przenosi część obsługi sieci i pamięci masowej z CPU na SmartNIC",
+        "Przenosi obsługę sieci ze SmartNIC na dedykowane rdzenie CPU",
+        "Przenosi funkcje wirtualizacji sieci do systemu operacyjnego klienta",
+        "Przenosi obsługę wirtualnych interfejsów sieciowych do przełączników"
+    ],
+    "correctIndex": 0,
+    "timeForAnswer": 30
+    },
+    {
+      "prompt": "Czym różni się model LLM od agenta AI?",
+      "options": [
+        "LLM generuje odpowiedzi na podstawie treningu, a agent AI uczy się na bieżąco, trwale zmieniając swój model po każdym zadaniu",
+        "LLM tworzy treści, a agent AI to model wyposażony w dostęp do internetu i pamięć poprzednich rozmów",
+        "LLM przetwarza i generuje treści, a agent AI może wykorzystywać go do wyboru kolejnych działań i korzystania z narzędzi w realizacji celu",
+        "LLM realizuje polecenia użytkownika, a agent AI działa według ustalonego scenariusza, w którym każde kolejne działanie zapisano z góry"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
     }
+
 
 
   ]
