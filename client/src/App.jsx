@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import displayBg from "./images/oracle-redbull.png";
 import christmasTree from "./images/christmas-tree.jpg";
 import christmasVillage from "./images/christmas-village.jpg";
@@ -31,6 +31,29 @@ const fetchJson = async (url, options) => {
   }
   return data;
 };
+
+function HostDrawer({ id, title, dialogRef, triggerRef, status, children }) {
+  return (
+    <dialog
+      ref={dialogRef}
+      id={id}
+      className="host-drawer"
+      aria-labelledby={`${id}-title`}
+      onClose={() => triggerRef.current?.focus()}
+    >
+      <header className="host-drawer-header">
+        <div className="host-drawer-heading">
+          <h2 id={`${id}-title`}>{title}</h2>
+          <button className="secondary" type="button" onClick={() => dialogRef.current.close()}>
+            Close
+          </button>
+        </div>
+        <p className="status" role="status">{status}</p>
+      </header>
+      <div className="host-drawer-body">{children}</div>
+    </dialog>
+  );
+}
 
 function App() {
   const isHost =
@@ -65,6 +88,10 @@ function App() {
   const [hostAuthChecked, setHostAuthChecked] = useState(false);
   const [hostPassword, setHostPassword] = useState("");
   const [hostLoginBusy, setHostLoginBusy] = useState(false);
+  const hostDrawer = useRef(null);
+  const hostDrawerTrigger = useRef(null);
+  const setsDrawer = useRef(null);
+  const setsDrawerTrigger = useRef(null);
 
   const hasJoined = Boolean(playerId);
   const canObserveGame = isDisplay || (isHost ? hostAuthenticated : hasJoined);
@@ -81,6 +108,7 @@ function App() {
     Math.max(0, millisecondsLeft / (currentQuestion.answerDeadline - currentQuestion.createdAt) * 100)
   );
   const timeIsUp = secondsLeft === 0;
+  const answersClosed = isRevealed || timeIsUp;
   const canAnswer =
     hasJoined && !isHost && !isDisplay && currentQuestion?.status === "active" && !alreadyAnswered && !timeIsUp;
   const answersTotal = useMemo(
@@ -169,16 +197,17 @@ function App() {
     return () => clearInterval(timer);
   }, [currentQuestion?.id, currentQuestion?.status, currentQuestion?.answerDeadline]);
 
-  const questionTimer = currentQuestion?.status === "active" ? (
-    <div className={`answer-timer ${secondsLeft !== null && secondsLeft <= 5 ? "urgent" : ""}`}>
-      {secondsLeft === null ? <p>No time limit</p> : (
+  const questionTimer = currentQuestion?.status === "active" || isRevealed ? (
+    <div className={`answer-timer ${answersClosed ? "closed" : secondsLeft !== null && secondsLeft <= 5 ? "urgent" : ""}`}>
+      {secondsLeft === null ? <p>{answersClosed ? "Answers closed" : "No time limit"}</p> : (
         <>
           <div className="answer-timer-label">
-            <span>{timeIsUp ? "Time is up — answers are closed" : "Time remaining"}</span>
+            <span>{answersClosed ? "Answers closed" : "Time remaining"}</span>
             <strong role="timer" aria-live="off">{secondsLeft} s</strong>
           </div>
           <div
             className="answer-timer-track"
+            aria-hidden={answersClosed}
             role="progressbar"
             aria-label="Time remaining"
             aria-valuemin={0}
@@ -186,7 +215,7 @@ function App() {
             aria-valuenow={Math.round(timeRemainingPercent)}
             aria-valuetext={`${secondsLeft} seconds remaining`}
           >
-            <div className="answer-timer-fill" style={{ width: `${timeRemainingPercent}%` }} />
+            <div className="answer-timer-fill" style={{ width: `${answersClosed ? 0 : timeRemainingPercent}%` }} />
           </div>
         </>
       )}
@@ -517,7 +546,7 @@ function App() {
             </div>
           </div>
         </header>
-        <section className="grid">
+        <section className="grid display-grid">
           <div className="card accent">
             <div className="card-header">
               <h2>Current question</h2>
@@ -545,9 +574,9 @@ function App() {
                         <span className="option-index">
                           {String.fromCharCode(65 + index)}
                         </span>
-                        <span>{option}</span>
-                        {isRevealed && state?.answerCounts?.length ? (
-                          <span className="pill quiet">
+                        <span className="option-text">{option}</span>
+                        {state?.answerCounts?.length ? (
+                          <span className="pill quiet option-votes">
                             {state.answerCounts[index] || 0} votes
                           </span>
                         ) : null}
@@ -644,15 +673,66 @@ function App() {
     </div>
   );
 
+  const lobbyIdentity = (
+    <div className="stack">
+      <label className="field">
+        <span>Nickname</span>
+        <input
+          value={nickname}
+          onChange={(e) => setNickname(e.target.value)}
+          placeholder="Enter a fun handle"
+          disabled={hasJoined}
+        />
+      </label>
+      {nicknameSuggestions.length > 0 && !hasJoined && (
+        <>
+          <p className="muted small">That name is taken. Try one of these:</p>
+          <div className="actions">
+            {nicknameSuggestions.map((option) => (
+              <button
+                key={option}
+                className="secondary"
+                onClick={() => joinGame(option)}
+                type="button"
+              >
+                {option}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      {!hasJoined && (
+        <button className="primary" onClick={() => joinGame()} disabled={!nickname.trim()}>
+          Join Lobby
+        </button>
+      )}
+      {hasJoined && (
+        <>
+          <p className="muted">
+            Player ID saved locally — {isHost ? "you can host and answer" : "you can start answering"}.
+          </p>
+          <div className="actions">
+            <button className="secondary danger" onClick={leaveLobby}>
+              Leave lobby
+            </button>
+          </div>
+        </>
+      )}
+      {!isHost && status && <p className="status">{status}</p>}
+    </div>
+  );
+
   return (
     <div className="page">
       <header className="hero">
         <div>
           <p className="eyebrow">Live Trivia Lobby</p>
           <h1>{quizName || "Millionaire-Style Quiz"}</h1>
-          <p className="subhead">
-            Host questions, join with a nickname, answer fast, and climb the leaderboard.
-          </p>
+          {!isHost && (
+            <p className="subhead">
+              Host questions, join with a nickname, answer fast, and climb the leaderboard.
+            </p>
+          )}
           <div className="tags">
             <span className="pill">{isHost ? "Host view" : "Player view"}</span>
             <span className="pill quiet">
@@ -660,105 +740,42 @@ function App() {
             </span>
             {canObserveGame && <span className="pill quiet">{state?.playersOnline || 0} online</span>}
           </div>
-          {isHost && (
-            <div className="actions" style={{ marginTop: "0.5rem" }}>
-              <button className="secondary" onClick={openDisplay}>
-                Open display screen
-              </button>
-              <button className="secondary" onClick={logoutHost}>Wyloguj prowadzącego</button>
-            </div>
-          )}
         </div>
+        {isHost && (
+          <div className="actions host-toolbar">
+            <button
+              ref={hostDrawerTrigger}
+              className="secondary"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="host-settings"
+              onClick={() => hostDrawer.current.showModal()}
+            >
+              Host settings
+            </button>
+            <button className="secondary" onClick={openDisplay}>
+              Open display screen
+            </button>
+            <button className="secondary" onClick={logoutHost}>Wyloguj prowadzącego</button>
+          </div>
+        )}
       </header>
 
-      <section className="grid">
+      <section className={isHost ? "grid host-grid" : "grid"}>
         {!isHost && hasJoined && questionCard}
 
-        {isHost && (
-          <div className="card display-settings">
+        {!isHost && (
+          <div className="card">
             <div className="card-header">
-              <h2>Audience display background</h2>
+              <h2>{hasJoined ? `Welcome, ${nickname || "Player"}` : "Join the game"}</h2>
+              <span className="badge">Step 1</span>
             </div>
-            <p className="muted small">Choose an image. The audience screen updates immediately.</p>
-            <div className="background-options" role="group" aria-label="Audience display background">
-              {DISPLAY_BACKGROUNDS.map((background) => (
-                <button
-                  key={background.id}
-                  type="button"
-                  className="background-choice"
-                  aria-pressed={selectedBackground.id === background.id}
-                  disabled={!state || savingBackground}
-                  onClick={() => changeDisplayBackground(background.id)}
-                >
-                  <img src={background.image} alt="" />
-                  <span>{background.label}</span>
-                </button>
-              ))}
-            </div>
+            {lobbyIdentity}
           </div>
         )}
 
-        <div className="card">
-          <div className="card-header">
-            <h2>
-              {isHost
-                ? "Host identity (optional)"
-                : hasJoined
-                  ? `Welcome, ${nickname || "Player"}`
-                  : "Join the game"}
-            </h2>
-            <span className="badge">Step 1</span>
-          </div>
-          <div className="stack">
-            <label className="field">
-              <span>Nickname</span>
-              <input
-                value={nickname}
-                onChange={(e) => setNickname(e.target.value)}
-                placeholder="Enter a fun handle"
-                disabled={hasJoined}
-              />
-            </label>
-            {nicknameSuggestions.length > 0 && !hasJoined && (
-              <>
-                <p className="muted small">That name is taken. Try one of these:</p>
-                <div className="actions">
-                  {nicknameSuggestions.map((option) => (
-                    <button
-                      key={option}
-                      className="secondary"
-                      onClick={() => joinGame(option)}
-                      type="button"
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-            {!hasJoined && (
-              <button className="primary" onClick={() => joinGame()} disabled={!nickname.trim()}>
-                Join Lobby
-              </button>
-            )}
-            {hasJoined && (
-              <>
-                <p className="muted">
-                  Player ID saved locally — {isHost ? "you can host and answer" : "you can start answering"}.
-                </p>
-                <div className="actions">
-                  <button className="secondary danger" onClick={leaveLobby}>
-                    Leave lobby
-                  </button>
-                </div>
-              </>
-            )}
-            {status && <p className="status">{status}</p>}
-          </div>
-        </div>
-
         {isHost && (
-          <div className="card">
+          <div className="card host-game-control">
             <div className="card-header">
               <h2>Game control</h2>
               <span className="badge">{activeSetLabel}</span>
@@ -779,6 +796,16 @@ function App() {
                 >
                   Reveal answer
                 </button>
+                <button
+                  ref={setsDrawerTrigger}
+                  className="secondary"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="host-question-sets"
+                  onClick={() => setsDrawer.current.showModal()}
+                >
+                  Question sets
+                </button>
                 {!confirmRestart ? (
                   <button className="secondary danger" onClick={() => setConfirmRestart(true)}>
                     Restart game
@@ -798,6 +825,7 @@ function App() {
                 )}
               </div>
             </div>
+            <p className="status" role="status">{status}</p>
           </div>
         )}
 
@@ -830,16 +858,116 @@ function App() {
           </div>
         )}
 
-        {isHost && (
-          <div className="card">
+        {canObserveGame && isRevealed && state?.answers?.length ? (
+          <div className="card accent">
             <div className="card-header">
-              <h2>Custom question</h2>
-              <span className="badge">Manual</span>
+              <h2>Answer breakdown</h2>
+              <span className="badge">Revealed</span>
             </div>
+            <div className="answers">
+              {state.answers.map((entry) => (
+                <div key={entry.playerId} className="answer-row">
+                  <span className={`pill ${entry.correct ? "good" : "bad"}`}>
+                    {entry.correct ? "Correct" : "Wrong"}
+                  </span>
+                  <span className="name">{entry.nickname}</span>
+                  <span className="option-label">
+                    {String.fromCharCode(65 + entry.answerIndex)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </section>
+
+      {isHost && (
+        <HostDrawer
+          id="host-question-sets"
+          title="Question sets"
+          dialogRef={setsDrawer}
+          triggerRef={setsDrawerTrigger}
+          status={status}
+        >
+          <div className="stack">
+            <label className="field">
+              <span>Select set</span>
+              <select
+                value={selectedSetId}
+                onChange={(e) => setSelectedSetId(e.target.value)}
+              >
+                {sets.map((set) => (
+                  <option key={set.id} value={set.id}>
+                    {set.name} ({set.total})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="actions">
+              <button className="secondary" onClick={startSet} disabled={!selectedSetId}>
+                Load set
+              </button>
+            </div>
+            {selectedSet && (
+              <div className="question-list">
+                <p className="muted small">
+                  Questions in "{selectedSet.name}" ({selectedSet.total || selectedSet.questions?.length || 0})
+                </p>
+                {selectedSet.questions?.map((q, idx) => {
+                  const isCurrent =
+                    activeSet?.id === selectedSet.id &&
+                    activeSet?.index === idx &&
+                    currentQuestion?.status !== "idle";
+                  return (
+                    <div key={idx} className={`question-chip ${isCurrent ? "current" : ""}`}>
+                      <span className="pill quiet">Q{idx + 1}</span>
+                      <span className="prompt">{q.prompt}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+            {sets.length === 0 && (
+              <p className="muted">No sets found on server. Add JSON under server/question_sets.</p>
+            )}
+          </div>
+        </HostDrawer>
+      )}
+
+      {isHost && (
+        <HostDrawer
+          id="host-settings"
+          title="Host settings"
+          dialogRef={hostDrawer}
+          triggerRef={hostDrawerTrigger}
+          status={status}
+        >
+          <details className="host-drawer-section" name="host-settings-section">
+            <summary>Audience display background</summary>
+            <p className="muted small">Choose an image. The audience screen updates immediately.</p>
+            <div className="background-options" role="group" aria-label="Audience display background">
+              {DISPLAY_BACKGROUNDS.map((background) => (
+                <button
+                  key={background.id}
+                  type="button"
+                  className="background-choice"
+                  aria-pressed={selectedBackground.id === background.id}
+                  disabled={!state || savingBackground}
+                  onClick={() => changeDisplayBackground(background.id)}
+                >
+                  <img src={background.image} alt="" />
+                  <span>{background.label}</span>
+                </button>
+              ))}
+            </div>
+          </details>
+          <details className="host-drawer-section" name="host-settings-section">
+            <summary>Custom question</summary>
             <div className="stack">
-              <label className="field">
-                <span>Question</span>
+              <div className="field">
+                <label htmlFor="host-question-prompt">Question</label>
                 <textarea
+                  id="host-question-prompt"
                   value={questionForm.prompt}
                   onChange={(e) =>
                     setQuestionForm((prev) => ({ ...prev, prompt: e.target.value }))
@@ -847,7 +975,7 @@ function App() {
                   placeholder="What is the capital of France?"
                   rows={2}
                 />
-              </label>
+              </div>
               {questionForm.options.map((opt, idx) => (
                 <label key={idx} className="field">
                   <span>Option {idx + 1}</span>
@@ -901,7 +1029,7 @@ function App() {
               </button>
               {currentQuestion?.options?.length ? (
                 <>
-                  <label className="field inline">
+                  <label className="field">
                     <span>Reveal correct</span>
                     <select
                       value={revealIndex}
@@ -924,82 +1052,13 @@ function App() {
                 </>
               ) : null}
             </div>
-          </div>
-        )}
-
-        {isHost && (
-          <div className="card">
-            <div className="card-header">
-              <h2>Question sets</h2>
-              <span className="badge">{activeSetLabel}</span>
-            </div>
-            <div className="stack">
-              <label className="field inline">
-                <span>Select set</span>
-                <select
-                  value={selectedSetId}
-                  onChange={(e) => setSelectedSetId(e.target.value)}
-                >
-                  {sets.map((set) => (
-                    <option key={set.id} value={set.id}>
-                      {set.name} ({set.total})
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <div className="actions">
-                <button className="secondary" onClick={startSet} disabled={!selectedSetId}>
-                  Load set
-                </button>
-              </div>
-              {selectedSet && (
-                <div className="question-list">
-                  <p className="muted small">
-                    Questions in "{selectedSet.name}" ({selectedSet.total || selectedSet.questions?.length || 0})
-                  </p>
-                  {selectedSet.questions?.map((q, idx) => {
-                    const isCurrent =
-                      activeSet?.id === selectedSet.id &&
-                      activeSet?.index === idx &&
-                      currentQuestion?.status !== "idle";
-                    return (
-                      <div key={idx} className={`question-chip ${isCurrent ? "current" : ""}`}>
-                        <span className="pill quiet">Q{idx + 1}</span>
-                        <span className="prompt">{q.prompt}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-              {sets.length === 0 && (
-                <p className="muted">No sets found on server. Add JSON under server/question_sets.</p>
-              )}
-            </div>
-          </div>
-        )}
-
-        {canObserveGame && isRevealed && state?.answers?.length ? (
-          <div className="card accent">
-            <div className="card-header">
-              <h2>Answer breakdown</h2>
-              <span className="badge">Revealed</span>
-            </div>
-            <div className="answers">
-              {state.answers.map((entry) => (
-                <div key={entry.playerId} className="answer-row">
-                  <span className={`pill ${entry.correct ? "good" : "bad"}`}>
-                    {entry.correct ? "Correct" : "Wrong"}
-                  </span>
-                  <span className="name">{entry.nickname}</span>
-                  <span className="option-label">
-                    {String.fromCharCode(65 + entry.answerIndex)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : null}
-      </section>
+          </details>
+          <details className="host-drawer-section" name="host-settings-section">
+            <summary>Host identity (optional)</summary>
+            {lobbyIdentity}
+          </details>
+        </HostDrawer>
+      )}
     </div>
   );
 }
