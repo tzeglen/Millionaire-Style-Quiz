@@ -1,0 +1,138 @@
+{
+  "id": "north-east-cloud-tem",
+  "name": "North-East Cloud tem",
+  "questions": [
+    {
+      "prompt": "Denmark 🇩🇰 | What do Danish families traditionally hide inside their Christmas dessert, Risalamande?",
+      "options": [
+        "A golden coin",
+        "A whole almond",
+        "A dried cherry",
+        "A tiny wooden Santa Claus"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Denmark 🇩🇰 | What do many Danish families traditionally do around their Christmas tree on Christmas Eve?",
+      "options": [
+        "Walk backwards three times",
+        "Exchange Christmas hats",
+        "Throw sweets at each other",
+        "Hold hands, dance and sing"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Sweden 🇸🇪 | Which unusual television tradition takes place at 3 p.m. on Christmas Eve in Sweden?",
+      "options": [
+        "Watching Donald Duck cartoons",
+        "Watching a national reindeer race",
+        "Watching an ABBA Christmas concert",
+        "Watching Santa Claus deliver presents live"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Sweden 🇸🇪 | Every year, the Swedish city of Gävle builds a giant Christmas decoration that has repeatedly become the target of arsonists. What is it?",
+      "options": [
+        "A wooden snowman",
+        "A giant gingerbread house",
+        "A giant straw goat",
+        "A giant wicker reindeer"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Norway 🇳🇴 | According to an old Norwegian Christmas Eve superstition, what should people hide to prevent witches from stealing it?",
+      "options": [
+        "Shoes",
+        "Kitchen knives",
+        "Brooms",
+        "Umbrellas"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Norway 🇳🇴 | According to Norwegian Christmas baking tradition, how many different kinds of Christmas cookies should a household prepare?",
+      "options": [
+        "Seven",
+        "Three",
+        "Twelve",
+        "Twenty-four"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Finland 🇫🇮 | What do many Finnish families traditionally do on Christmas Eve before the evening celebrations?",
+      "options": [
+        "Take an ice-cold shower",
+        "Build a snowman with a red hat",
+        "Go skiing in their pyjamas",
+        "Have a sauna"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Finland 🇫🇮 | What does the Finnish city of Turku officially declare at noon on Christmas Eve?",
+      "options": [
+        "The beginning of winter",
+        "Christmas Peace",
+        "The national Christmas holiday",
+        "Santa Claus’s departure from Lapland"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Poland 🇵🇱 | According to an old Polish Christmas legend, what extraordinary thing happens at midnight on Christmas Eve?",
+      "options": [
+        "Animals can speak human languages",
+        "Rivers turn into wine",
+        "Christmas trees bring good luck if touched",
+        "Snowflakes can predict the future"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Poland 🇵🇱 | What do Polish families traditionally place underneath the tablecloth at Christmas Eve dinner?",
+      "options": [
+        "Silver coins",
+        "Dried flowers",
+        "Hay",
+        "Letters to Santa Claus"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Romania 🇷🇴 | During the Romanian festive tradition known as Capra, what do performers dress up as?",
+      "options": [
+        "A wolf",
+        "A goat",
+        "A horse",
+        "A giant rooster"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Romania 🇷🇴 | What animal is traditionally slaughtered in rural Romania on December 20, a day known as Ignat, in preparation for Christmas?",
+      "options": [
+        "A turkey",
+        "A sheep",
+        "A goose",
+        "A pig"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 30
+    }
+  ]
+}

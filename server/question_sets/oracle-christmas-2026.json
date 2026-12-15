@@ -80,6 +80,17 @@
       "timeForAnswer": 30
     },
     {
+      "prompt": "Ile owoców i warzyw pracownicy Oracle konsumują w ciągu roku w warszawskim biurze Oracle ?",
+      "options": [
+        "1T",
+        "2T",
+        "4T",
+        "8T"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 20
+    },
+    {
       "prompt": "Jaki polski system państwowy jest uruchomiony w Oracle Cloud Infrastructure?",
       "options": [
         "mojeIKP / Internetowe Konto Pacjenta (IKP) – dostęp do e-recept, e-skierowań oraz informacji zdrowotnych,",
