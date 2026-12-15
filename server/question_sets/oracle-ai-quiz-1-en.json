@@ -1,0 +1,215 @@
+{
+  "id": "ai_oracle_quiz-1-en",
+  "name": "AI & Oracle Knowledge Quiz Set 1 (English)",
+  "questions": [
+    {
+      "prompt": "On the ground floor of The Warsaw HUB, next to the tree, there is:",
+      "options": [
+        "Santa wearing a red jacket and boxer shorts",
+        "The Grinch, unhappy that Christmas is approaching",
+        "A Christmas elf stuck headfirst in a tree, kicking its legs",
+        "A reindeer eating presents"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "At last year’s Christmas gathering, Piotr talked about:",
+      "options": [
+        "The consulting team’s successes in AI projects",
+        "Global AI trends and developments",
+        "How to prepare Christmas carp",
+        "The financial results of cloud providers"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "How many plastic bottles of mineral water did Oracle Poland use in one year?",
+      "options": [
+        "About 5,000",
+        "About 10,000",
+        "About 20,000",
+        "About 30,000"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Which Oracle initiative is most closely associated with developing local technology skills?",
+      "options": [
+        "The Oracle Café restaurant chain",
+        "The Oracle Academy program for universities",
+        "A marketplace for Polish applications",
+        "The Oracle NextGOV advisory program for the Polish government"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Where is the world’s largest AI factory / infrastructure being built?",
+      "options": [
+        "China – Future Network Test Facility (supercomputer network)",
+        "Saudi Arabia – Neom City AI Factory",
+        "USA – Wisconsin – Microsoft",
+        "USA – Texas – Abilene – the Stargate project"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Which LLM is available as an OCI service?",
+      "options": [
+        "OpenAI GPT-5.1 Thinking",
+        "Meta Alpaca 3.3 Multimodal",
+        "Cohere Comando R Plus",
+        "None of the above"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "What does ASML do?",
+      "options": [
+        "Makes lithography machines for chip manufacturing",
+        "Develops a quantum computer for business applications",
+        "Manufactures chips for AMD, Intel, and NVIDIA",
+        "Provides data centers for OCI"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Jakub Pachocki is a well-known figure in AI. What does he do?",
+      "options": [
+        "Created the world’s most advanced facial recognition model",
+        "Is one of the founders of OpenAI",
+        "Is the Chief Data Scientist at OpenAI",
+        "His personality is the template for OpenAI models, including all GPT models"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "A Polish company wants to use OCI to process image data. Which model should you use?",
+      "options": [
+        "Meta Llama 3.2 Vision",
+        "Cohere Command R+",
+        "xAI Grok 4",
+        "Anthropic Claude Sonnet 4.5"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Who invented the Transformer architecture that underpins LLMs?",
+      "options": [
+        "OpenAI",
+        "Massachusetts Institute of Technology (MIT)",
+        "Stanford University",
+        "Google Brain"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Why is an LLM’s temperature an important parameter?",
+      "options": [
+        "It reduces hallucinations",
+        "It prevents servers from overheating",
+        "It blocks conversations with users when the content is inappropriate",
+        "It shows the administrator that the model is bored"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "What was groundbreaking about DeepMind’s AlphaGo algorithm?",
+      "options": [
+        "It combined a neural network with reinforcement learning",
+        "It analyzed every possible move in the game",
+        "It was the first algorithm to use GPUs for acceleration",
+        "It was the first computer program to beat Garry Kasparov at chess"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "The two main characteristics of a vector are:",
+      "options": [
+        "Weight and volume",
+        "Sales target and commission",
+        "Taste and color",
+        "Magnitude and direction"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "What is the easiest way to use the Bielik model in OCI?",
+      "options": [
+        "OCI Generative AI Service",
+        "OCI Data Science",
+        "OCI GPU Compute and Ollama",
+        "Launch Bielik from OCI Marketplace"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "What is backpropagation?",
+      "options": [
+        "Feedback",
+        "A tax refund",
+        "Error correction in a neural network",
+        "An attention mechanism"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Why can two identical prompts produce different answers?",
+      "options": [
+        "The model is making a mistake",
+        "The model samples from a probability distribution",
+        "The data is inconsistent",
+        "It is a system error"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "What does “embedding” mean in GenAI?",
+      "options": [
+        "Data encryption",
+        "Model compression",
+        "Training on GPUs",
+        "Converting text into a vector of numbers"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "In which year was the first working neural network for digit recognition (MNIST) developed?",
+      "options": [
+        "1973",
+        "1989",
+        "2001",
+        "2022"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "What is the main limitation of a purely generative model?",
+      "options": [
+        "Slow performance",
+        "Lack of access to up-to-date data",
+        "Excessive accuracy",
+        "Difficult installation"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 20
+    }
+  ]
+}

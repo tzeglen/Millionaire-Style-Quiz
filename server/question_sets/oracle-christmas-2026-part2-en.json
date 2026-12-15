@@ -1,0 +1,72 @@
+{
+  "id": "oracle-christmas-2026-part2-en",
+  "name": "Oracle Poland Christmas 2026 - Extra Round (English)",
+  "questions": [
+    {
+      "prompt": "What is Oracle Field Service primarily used for?",
+      "options": [
+        "Planning machine inspections and managing spare parts at a plant",
+        "Handling customer inquiries and managing a company’s contact center",
+        "Scheduling visits, assigning tasks, and supporting field technicians",
+        "Managing construction crews and project schedules"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Oracle AI Data Platform is:",
+      "options": [
+        "A platform for training custom language models that replace company databases",
+        "A platform combining enterprise data, analytics, and AI tools to build applications and assistants",
+        "A platform for managing prebuilt AI assistants that use only data in Oracle applications",
+        "A platform for transferring enterprise data into a single AI model that stores it instead of a data warehouse"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "A chatbot says, “I checked this thoroughly.” What can you safely conclude?",
+      "options": [
+        "That it compared at least three independent sources",
+        "That the statement alone does not prove whether or how it verified anything",
+        "That a human approved the answer",
+        "That the chatbot used the internet"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "How do Public Offers and Private Offers differ in Oracle Database@Azure?",
+      "options": [
+        "An invoice from Microsoft or Oracle",
+        "Standard or negotiated terms",
+        "Public or private cloud",
+        "License included or bring your own"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "How does Oracle Acceleron SmartNIC improve OCI performance?",
+      "options": [
+        "It offloads some networking and storage processing from the CPU to the SmartNIC",
+        "It moves network processing from the SmartNIC to dedicated CPU cores",
+        "It moves network virtualization functions into the customer’s operating system",
+        "It moves virtual network interface processing to switches"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "How does an LLM differ from an AI agent?",
+      "options": [
+        "An LLM generates answers based on training, while an AI agent continuously learns by permanently changing its model after every task",
+        "An LLM creates content, while an AI agent is a model with internet access and memory of previous conversations",
+        "An LLM processes and generates content, while an AI agent can use it to choose actions and use tools to achieve a goal",
+        "An LLM follows user instructions, while an AI agent follows a fixed script in which every subsequent action is predefined"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    }
+  ]
+}

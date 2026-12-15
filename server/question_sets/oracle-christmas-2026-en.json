@@ -1,0 +1,149 @@
+{
+  "id": "oracle-christmas-2026-en",
+  "name": "Oracle Poland Christmas 2026 (English)",
+  "questions": [
+    {
+      "prompt": "Who joined Oracle CEO Clay Magouyrk on stage during his keynote at Oracle AI World 2026?",
+      "options": [
+        "Jensen Huang from NVIDIA",
+        "Mike Staniszewski from Elevenlabs",
+        "Larry Ellison from Oracle",
+        "Sam Altman from OpenAI"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 25
+    },
+    {
+      "prompt": "Where is the nearest AED when we are at the Oracle office in The Warsaw HUB?",
+      "options": [
+        "Next to the first aid kit in the Oracle office’s main kitchen",
+        "At reception on the building’s ground floor",
+        "By the elevators on the Oracle office floor",
+        "By the emergency stairwell entrance on the Oracle office floor"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Why is Oracle Database called a converged database?",
+      "options": [
+        "Because it brings independent databases from different vendors under one management console",
+        "Because it converts all types of data into tables to process them in the same way",
+        "Because it supports multiple data models and workloads — such as JSON documents, graphs, transactions, and analytics — in one engine",
+        "Because it automatically moves data between specialized databases depending on the query type"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Which of the following solutions was announced as a new offering at Oracle AI World 2026?",
+      "options": [
+        "Oracle AI Data Platform",
+        "Oracle AI Security Mesh",
+        "Oracle AI Applications Copilot",
+        "Oracle Multicloud Applications"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 25
+    },
+    {
+      "prompt": "Which sports group does NOT operate at Oracle Poland?",
+      "options": [
+        "Climbing",
+        "Badminton",
+        "Basketball",
+        "Swimming"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "AI answers a question incorrectly. You ask, “Are you sure?”, and it apologizes and changes its answer. What does this mean?",
+      "options": [
+        "The second answer still needs checking — changing an answer is not verification",
+        "An additional fact-checking mode has been activated",
+        "The second answer is more reliable because it takes your criticism into account",
+        "The first answer was a test of your vigilance"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "A company wants an AI assistant to answer questions based on its current leave policy. Does it need to train its own model from scratch?",
+      "options": [
+        "Yes — otherwise the model cannot use company information",
+        "No — relevant excerpts from the policy can be provided when it answers",
+        "No — providing the company name is enough for AI to find internal documents too",
+        "Yes — every new policy requires a new model"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Which Polish public-sector system runs on Oracle Cloud Infrastructure?",
+      "options": [
+        "mojeIKP / Internetowe Konto Pacjenta (IKP) — access to e-prescriptions, e-referrals, and health information",
+        "SL2021 — an application for beneficiaries to report on EU-funded projects and communicate with institutions",
+        "Warszawa 19115 — a city system and app for reporting issues such as problems in public spaces",
+        "Geoportal.gov.pl — the national geographic information system"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Which pair of global AI companies have Polish co-founders?",
+      "options": [
+        "OpenAI and Anthropic",
+        "DeepMind and Loveable",
+        "OpenAI and ElevenLabs",
+        "ElevenLabs and DeepMind"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "How many Oracle Database Enterprise Edition licenses are needed to store 2 TB of regular files on disk?",
+      "options": [
+        "One — for the entire dataset",
+        "Two — one per terabyte",
+        "None — simply storing files does not require Oracle Database",
+        "It depends on how many people open the files"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "Which Oracle application is used to manage documentation, communication, and approval workflows in engineering projects?",
+      "options": [
+        "Oracle Aconex",
+        "Oracle Fusion Cloud ERP",
+        "Oracle Primavera",
+        "Oracle Fusion Cloud PLM"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 30
+    },
+    {
+      "prompt": "What does ZDLRA stand for in Oracle’s portfolio?",
+      "options": [
+        "Zero Downtime Live Replication Appliance",
+        "Zero Data Loss Replication Architecture",
+        "Zero Downtime Local Recovery Architecture",
+        "Zero Data Loss Recovery Appliance"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 25
+    },
+    {
+      "prompt": "According to tradition in Poland’s Wielkopolska region, who brings presents on Christmas Eve? 🎁",
+      "options": [
+        "Aniołek (Little Angel)",
+        "Dzieciątko (Baby Jesus)",
+        "Gwiazdor (Star Man)",
+        "Gwiazdka (Little Star)"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 20
+    }
+  ]
+}

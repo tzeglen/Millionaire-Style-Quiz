@@ -1,0 +1,94 @@
+{
+  "id": "ai_oracle_quiz-2-en",
+  "name": "AI & Oracle Knowledge Quiz Set 2 (English)",
+  "questions": [
+    {
+      "prompt": "What is the default method used to calculate vector similarity in Oracle Database 26ai?",
+      "options": [
+        "Total similarity",
+        "Cosine similarity",
+        "Differential similarity",
+        "Partial similarity"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "What is a loss function?",
+      "options": [
+        "An algorithm for calculating FY26 commissions",
+        "Linear regression",
+        "A measure of a neural network’s errors",
+        "The equivalent of an exploitation function"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Which formula correctly calculates the dot product of two vectors x and y?",
+      "options": [
+        "(x1 + y1) * (x2 + y2) * (x3 + y3)",
+        "(x1 * y1) + (x2 * y2) + (x3 * y3)",
+        "(x1 - y1) / (x2 - y2) / (x3 - y3)",
+        "(x1 / y1) + (x2 / y2) + (x3 / y3)"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "What is the main role of the attention mechanism in language models?",
+      "options": [
+        "Embedding tokens in a multidimensional space",
+        "Allowing the model to relate a given word to its context",
+        "Reducing the number of model parameters",
+        "Ensuring the model complies with AI ethics principles"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Why is cross-validation used in machine learning?",
+      "options": [
+        "To increase the amount of training data",
+        "To speed up model training",
+        "To better assess how well the model generalizes to new data",
+        "To eliminate the need for model testing"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "Which statement best describes a fundamental limitation of k-means?",
+      "options": [
+        "It does not scale to large datasets",
+        "It cannot be used with numerical data",
+        "It always finds the global minimum of the objective function",
+        "It requires the number of clusters to be specified in advance and assumes spherical clusters"
+      ],
+      "correctIndex": 3,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "The sigmoid function is an example of:",
+      "options": [
+        "An activation function in a neuron",
+        "A method for pricing on-premises licenses",
+        "The inverse of the Z function",
+        "An agent in Fusion Apps"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 20
+    },
+    {
+      "prompt": "What is the maximum number of dimensions in a vector that can be stored in Oracle Database 26ai?",
+      "options": [
+        "2048",
+        "18 257",
+        "65 535",
+        "100 876"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 20
+    }
+  ]
+}
