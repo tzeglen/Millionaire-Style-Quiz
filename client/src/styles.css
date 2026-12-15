@@ -490,8 +490,10 @@ button {
   cursor: pointer;
 }
 
-.option:hover {
-  border-color: rgba(94, 232, 197, 0.4);
+@media (hover: hover) and (pointer: fine) {
+  button.option:enabled:hover {
+    border-color: rgba(94, 232, 197, 0.4);
+  }
 }
 
 .option:disabled {
