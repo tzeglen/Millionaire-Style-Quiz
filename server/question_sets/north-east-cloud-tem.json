@@ -11,7 +11,7 @@
         "A tiny wooden Santa Claus"
       ],
       "correctIndex": 1,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Denmark 🇩🇰 | What do many Danish families traditionally do around their Christmas tree on Christmas Eve?",
@@ -22,7 +22,7 @@
         "Hold hands, dance and sing"
       ],
       "correctIndex": 3,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Sweden 🇸🇪 | Which unusual television tradition takes place at 3 p.m. on Christmas Eve in Sweden?",
@@ -33,7 +33,7 @@
         "Watching Santa Claus deliver presents live"
       ],
       "correctIndex": 0,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Sweden 🇸🇪 | Every year, the Swedish city of Gävle builds a giant Christmas decoration that has repeatedly become the target of arsonists. What is it?",
@@ -44,7 +44,7 @@
         "A giant wicker reindeer"
       ],
       "correctIndex": 2,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Norway 🇳🇴 | According to an old Norwegian Christmas Eve superstition, what should people hide to prevent witches from stealing it?",
@@ -55,7 +55,7 @@
         "Umbrellas"
       ],
       "correctIndex": 2,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Norway 🇳🇴 | According to Norwegian Christmas baking tradition, how many different kinds of Christmas cookies should a household prepare?",
@@ -66,7 +66,7 @@
         "Twenty-four"
       ],
       "correctIndex": 0,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Finland 🇫🇮 | What do many Finnish families traditionally do on Christmas Eve before the evening celebrations?",
@@ -77,7 +77,7 @@
         "Have a sauna"
       ],
       "correctIndex": 3,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Finland 🇫🇮 | What does the Finnish city of Turku officially declare at noon on Christmas Eve?",
@@ -88,7 +88,7 @@
         "Santa Claus’s departure from Lapland"
       ],
       "correctIndex": 1,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Poland 🇵🇱 | According to an old Polish Christmas legend, what extraordinary thing happens at midnight on Christmas Eve?",
@@ -99,7 +99,7 @@
         "Snowflakes can predict the future"
       ],
       "correctIndex": 0,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Poland 🇵🇱 | What do Polish families traditionally place underneath the tablecloth at Christmas Eve dinner?",
@@ -110,7 +110,7 @@
         "Letters to Santa Claus"
       ],
       "correctIndex": 2,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Romania 🇷🇴 | During the Romanian festive tradition known as Capra, what do performers dress up as?",
@@ -121,7 +121,7 @@
         "A giant rooster"
       ],
       "correctIndex": 1,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
     },
     {
       "prompt": "Romania 🇷🇴 | What animal is traditionally slaughtered in rural Romania on December 20, a day known as Ignat, in preparation for Christmas?",
@@ -132,7 +132,40 @@
         "A pig"
       ],
       "correctIndex": 3,
-      "timeForAnswer": 30
+      "timeForAnswer": 25
+    },
+    {
+      "prompt": "Santa’s finance team handles invoices in Nordic currencies, Polish złoty and Romanian leu. Which Oracle application best fits the job? 🎅",
+      "options": [
+        "Oracle Fusion Cloud HCM",
+        "Oracle Fusion Cloud ERP",
+        "Oracle Field Service",
+        "Oracle Aconex"
+      ],
+      "correctIndex": 1,
+      "timeForAnswer": 25
+    },
+    {
+      "prompt": "Santa’s workshop runs its applications in Microsoft Azure but wants an Oracle-managed Exadata database in an Azure data center. What should the elves choose? ☁️",
+      "options": [
+        "Oracle Exadata Cloud@Customer",
+        "Oracle Database on Azure virtual machines",
+        "Oracle Database@Azure",
+        "Oracle Interconnect for Azure"
+      ],
+      "correctIndex": 2,
+      "timeForAnswer": 25
+    },
+    {
+      "prompt": "The elves must schedule home visits to repair Christmas lights across six countries. Which Oracle application best helps assign technicians and plan their routes? 🎄",
+      "options": [
+        "Oracle Field Service",
+        "Oracle Fusion Cloud Maintenance",
+        "Oracle Fusion Cloud Service Logistics",
+        "Oracle Primavera P6"
+      ],
+      "correctIndex": 0,
+      "timeForAnswer": 25
     }
   ]
 }
